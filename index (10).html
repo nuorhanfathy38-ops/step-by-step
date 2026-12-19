@@ -1,0 +1,1234 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Step by Step</title>
+<meta name="theme-color" content="#f5f2ff">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+<script>try{var v=JSON.parse(localStorage.getItem("sbs_vars"));if(v&&v.vars){for(var k in v.vars)document.documentElement.style.setProperty(k,v.vars[k]);document.documentElement.dataset.theme=v.dark?"dark":"light";}}catch(e){}</script>
+<style>
+:root{--bg:#f5f2ff;--bg2:#ebe6ff;--card:#fff;--line:#e2dbf7;--ink:#241d3d;--mut:#645d80;--pri:#7b5cdc;--pri2:#e9e3ff;--pri3:#a78bfa;--on:#fff;--pri-ink:#5b3fc4;--acc:#c9a227;--acc2:#fbf1d6;--ok:#1f8a5b;--err:#c13a52;--ok-soft:rgba(31,138,91,.12);--err-soft:rgba(193,58,82,.1);--glass:rgba(255,255,255,.66);--gline:rgba(255,255,255,.85);--glow:rgba(123,92,220,.45);--glow2:rgba(167,139,250,.35);--shadow:rgba(60,40,130,.32);
+--f:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;--fd:"Sora","Cairo",system-ui,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font-family:var(--f);line-height:1.65;min-height:100vh;overflow-x:hidden;background:transparent}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60% 38% at 88% -4%,var(--glow2),transparent 72%),radial-gradient(46% 34% at -4% 34%,var(--pri2),transparent 72%),radial-gradient(70% 46% at 104% 104%,var(--glow2),transparent 72%),linear-gradient(180deg,var(--bg),var(--bg2))}
+#app{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:14px 16px 118px}
+#app.wide{max-width:1040px}
+h1,h2,h3{margin:.3em 0;line-height:1.3}
+h2{font-size:22px;font-weight:800}h3{font-size:17px;font-weight:700}
+small{color:var(--mut)}
+:focus-visible{outline:3px solid var(--pri-ink);outline-offset:2px}
+/* sparkles */
+.sparkles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sparkles i{position:absolute;width:3px;height:3px;border-radius:50%;background:var(--glow2);box-shadow:0 0 9px 2px var(--glow2);opacity:0;animation:twinkle 6s ease-in-out infinite}
+.sparkles i:nth-child(3n){width:2px;height:2px;animation-duration:8s}
+.sparkles i:nth-child(4n){width:4px;height:4px;animation-duration:7s}
+/* brand */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px 12px}
+.top.c{justify-content:center;text-align:center;padding-top:10px}
+.brand{display:flex;align-items:center;gap:10px;direction:ltr;text-align:left}
+.brand h1{margin:0;font-family:var(--fd);font-size:19px;font-weight:700;letter-spacing:-.2px}
+.brand small{display:block;font-size:12px;line-height:1.3}
+.logo{width:36px;height:36px;filter:drop-shadow(0 6px 10px var(--glow))}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--glass);border:1px solid var(--gline);border-radius:999px;padding:5px 12px 5px 10px;font-weight:700;font-size:14px;box-shadow:0 8px 20px -12px var(--shadow)}
+.pill .ic{color:var(--acc)}
+.ic{width:22px;height:22px;flex:0 0 auto;display:block}
+/* glass card */
+.card{background:var(--glass);border:1px solid var(--gline);border-radius:26px;padding:18px;margin:14px 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 22px 44px -26px var(--shadow),0 2px 6px -2px rgba(0,0,0,.05)}
+@supports ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.card,.pill,.nav,.bubble{-webkit-backdrop-filter:blur(16px) saturate(1.35);backdrop-filter:blur(16px) saturate(1.35)}}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.card,.nav,.bubble{background:var(--card)}}
+.card>h2:first-child,.card>h3:first-child{margin-top:0}
+/* buttons */
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:16px;min-height:50px;padding:12px 18px;background:linear-gradient(135deg,var(--pri),var(--pri3));color:var(--on);cursor:pointer;width:100%;margin-top:10px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 24px -10px var(--glow);transition:transform .15s,box-shadow .2s,filter .2s}
+button:hover{filter:brightness(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 30px -10px var(--glow)}
+button:active{transform:scale(.97)}
+button.alt,button.ghost,button.opt,button.sec,.nav button{background:var(--glass);color:var(--ink);box-shadow:none;border:1.5px solid var(--line)}
+button.alt{border-color:var(--gline);box-shadow:0 8px 20px -14px var(--shadow)}
+button.alt{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%}
+button.alt:hover{border-color:var(--pri)}
+button.ghost{background:transparent;border-color:transparent;color:var(--mut);font-weight:600;width:auto;min-height:40px;padding:6px 12px;margin:0}
+button:disabled{opacity:.5;cursor:default;filter:none}
+/* inputs */
+input,textarea{font:inherit;width:100%;padding:13px 15px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);margin:6px 0;transition:border-color .2s,box-shadow .2s}
+input::placeholder,textarea::placeholder{color:var(--mut);opacity:.8}
+input:focus,textarea:focus{outline:0;border-color:var(--pri4);box-shadow:0 0 0 4px var(--glow2)}
+textarea{min-height:170px;line-height:1.6}
+input[type=checkbox]{accent-color:var(--pri)}
+/* options */
+.opts{display:grid;gap:9px;margin:10px 0}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:right;margin:0;min-height:52px;padding:12px 16px;font-weight:600}
+.opt:after{content:"";flex:0 0 20px;height:20px;border-radius:50%;border:2px solid var(--line);transition:.2s}
+.opt.on{border-color:var(--pri4);background:var(--pri2);box-shadow:0 0 0 3px var(--glow2),0 12px 26px -14px var(--glow)}
+.opt.on:after{border-color:var(--pri4);background:radial-gradient(circle,var(--pri4) 42%,transparent 48%)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}.opt.right:after{border-color:var(--ok);background:radial-gradient(circle,var(--ok) 42%,transparent 48%)}
+.opt.wrong{border-color:var(--err);background:var(--err-soft)}.opt.wrong:after{border-color:var(--err)}
+.opt:disabled{opacity:1}
+.row{display:flex;gap:10px}.row button{margin-top:12px}
+/* feedback */
+.err{color:var(--err);margin:6px 0;font-weight:600}
+.toast,.banner{background:var(--pri2);border-radius:16px;padding:11px 14px;margin:10px 0;border-inline-start:4px solid var(--pri4);font-size:15px}
+.toast{box-shadow:0 10px 24px -16px var(--glow)}
+.banner small{color:var(--ink);opacity:.8}
+/* progress bar */
+.bar{height:9px;background:var(--pri2);border-radius:9px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--pri4),var(--pri3));box-shadow:0 0 14px var(--glow);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.seg{display:flex;gap:5px;direction:ltr;margin:2px 0 12px}.seg i{flex:1;height:6px;border-radius:6px;background:var(--pri2)}.seg i.on{background:linear-gradient(90deg,var(--pri4),var(--pri3));box-shadow:0 0 10px var(--glow)}
+.step-n{font-family:var(--fd);font-size:13px;color:var(--mut);text-align:right;direction:ltr}
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--pri2);color:var(--ink);border-radius:999px;padding:3px 13px;font-size:13px;font-weight:700;font-family:var(--fd)}
+.lvl{font-family:var(--fd);font-size:28px;font-weight:800;direction:ltr;text-align:center;line-height:1.3;color:var(--pri-ink)}
+.skrow{margin:14px 0}
+/* hero */
+.hero{display:flex;align-items:flex-end;gap:4px;margin:4px 0 8px}
+.mwrap{flex:0 0 112px;position:relative}
+.mwrap:before{content:"";position:absolute;inset:auto -8px -4px -8px;height:28px;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);opacity:.7}
+.mascot{position:relative;width:112px;height:auto;display:block;filter:drop-shadow(0 10px 12px rgba(30,20,80,.22));animation:bob 3.6s ease-in-out infinite}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+.arm-wave{transform-box:fill-box;transform-origin:50% 100%;animation:wave 1.4s ease-in-out infinite}
+.bubble{position:relative;flex:1;background:var(--glass);border:1px solid var(--gline);border-radius:22px;padding:13px 16px;margin-bottom:32px;box-shadow:0 18px 34px -20px var(--shadow);text-align:left}
+.bubble:before{content:"";position:absolute;left:-7px;bottom:22px;width:14px;height:14px;background:var(--card);border-left:1px solid var(--gline);border-bottom:1px solid var(--gline);transform:rotate(45deg)}
+.bubble b{display:block;font-family:var(--fd);font-size:16px;line-height:1.35;font-weight:700}
+.bubble span{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.bubble em{display:block;font-style:normal;font-size:15px;margin-top:6px;color:var(--pri-ink);font-weight:700;text-align:right}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 4px}
+.stat{background:var(--glass);border:1px solid var(--gline);border-radius:20px;padding:12px 8px;text-align:center;box-shadow:0 16px 30px -22px var(--shadow);display:flex;flex-direction:column;align-items:center;gap:0}
+.stat b{font-family:var(--fd);font-size:22px;line-height:1.2;font-weight:800}
+.stat small{font-size:12px}
+.si{width:34px;height:34px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--pri-ink);background:var(--pri2);margin-bottom:4px}
+.si .ic{width:19px;height:19px}
+.stat.t2 .si{color:var(--on);background:linear-gradient(135deg,var(--pri),var(--pri3));box-shadow:0 8px 16px -8px var(--glow)}
+/* scene */
+.sceneCard{padding:14px}.sceneHead{display:flex;justify-content:space-between;align-items:center;gap:8px}.sceneHead h3{margin:0;font-size:16px}
+.sceneSvg{width:100%;height:auto;display:block;border-radius:20px;margin:10px 0;box-shadow:inset 0 0 0 1px var(--line)}
+.piece.off{opacity:.15;filter:grayscale(1)}
+.piece{transform-box:fill-box;transform-origin:50% 100%}
+.piece.on{filter:drop-shadow(0 0 5px var(--glow))}
+.piece.new{animation:pop .8s cubic-bezier(.2,1.5,.4,1) both}
+.cloud{animation:drift 14s ease-in-out infinite alternate}.cloud.c2{animation-duration:19s}
+/* plan path */
+.path{margin:6px 0 0}
+.task.step{display:flex;align-items:center;gap:13px;position:relative;padding:9px 0;margin:0}
+.task.step:not(:last-child):after{content:"";position:absolute;inset-inline-start:21px;top:52px;bottom:-9px;width:2px;border-radius:2px;background:var(--line)}
+.task.step.lit:not(:last-child):after{background:linear-gradient(var(--pri),var(--pri3));box-shadow:0 0 8px var(--glow)}
+.node{flex:0 0 44px;height:44px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:var(--card);border:1.5px solid var(--line);color:var(--mut);position:relative;z-index:1}
+.task.now .node{border-color:var(--pri4);color:var(--pri-ink);background:var(--pri2);box-shadow:0 0 0 4px var(--glow2),0 10px 22px -8px var(--glow)}
+.task.done .node{border:0;color:var(--on);background:linear-gradient(135deg,var(--pri),var(--pri3));box-shadow:0 10px 22px -8px var(--glow)}
+.task.locked{opacity:.62}
+.tt{flex:1;display:flex;flex-direction:column;line-height:1.35;font-weight:700;min-width:0}.tt small{font-weight:500;font-size:13px}
+.act button{width:auto;min-height:40px;margin:0;padding:6px 18px;font-size:15px}
+.donetxt{display:inline-flex;align-items:center;gap:4px;color:var(--ok);font-weight:700;font-size:14px}.donetxt .ic{width:18px;height:18px}
+/* sections */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sec{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:86px;padding:12px 8px;border-radius:20px;text-align:center;font-size:14px;font-weight:700;margin:0;position:relative}
+.sec .ic{color:var(--pri-ink);width:26px;height:26px;margin-bottom:2px}
+.sec.ready{border-color:var(--gline);box-shadow:0 14px 26px -18px var(--glow);background:var(--glass)}
+.sec.ready:hover{border-color:var(--pri)}
+.sec.soon{background:transparent;border:1.5px dashed var(--line);color:var(--mut);font-weight:600;border-radius:20px}.sec.soon .ic{color:var(--mut);opacity:.7}.sec.soon small{font-size:12px}
+.foot{display:flex;justify-content:center;gap:6px;margin-top:6px}
+/* cols */
+.cols{display:flex;flex-direction:column}.cols>div{display:contents}.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}
+@media(min-width:900px){.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;align-items:start}.cols>div{display:block}.stats{margin-bottom:10px}}
+/* nav */
+.nav{position:fixed;z-index:20;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 24px));display:flex;gap:4px;padding:6px;border-radius:26px;background:var(--glass);border:1px solid var(--gline);box-shadow:0 22px 46px -16px var(--shadow),inset 0 1px 0 rgba(255,255,255,.5)}
+.nav button{flex:1;margin:0;min-height:54px;padding:6px 2px;border:0;border-radius:20px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:12px;font-weight:700;color:var(--mut);width:auto}
+.nav button .ic{width:22px;height:22px}
+.nav button.on{color:var(--on);background:linear-gradient(135deg,var(--pri),var(--pri3));box-shadow:0 10px 22px -8px var(--glow)}
+/* progress view */
+.ringrow{display:flex;align-items:center;gap:16px}
+.ring{width:112px;height:112px;flex:0 0 112px;overflow:visible}
+.ring .rb{fill:none;stroke:var(--pri2);stroke-width:9}
+.ring .rf{fill:none;stroke:var(--pri4);stroke-width:9;stroke-linecap:round;filter:drop-shadow(0 0 5px var(--glow));transition:stroke-dasharray .8s}
+.ring text{font-family:var(--fd);font-weight:800;font-size:22px;fill:var(--ink);text-anchor:middle}
+.ringrow p{margin:2px 0;color:var(--mut)}
+.week{display:flex;justify-content:space-between;gap:6px;direction:rtl;margin-top:10px}
+.day{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px}
+.dl{font-size:13px;font-weight:700;color:var(--mut)}
+.dd{width:100%;max-width:40px;aspect-ratio:1;border-radius:14px;background:var(--pri2);display:flex;align-items:center;justify-content:center;color:var(--on)}
+.dd .ic{width:18px;height:18px}
+.day.on .dd{background:linear-gradient(135deg,var(--pri),var(--pri3));box-shadow:0 8px 16px -8px var(--glow)}
+.day.today .dd{outline:2px solid var(--pri4);outline-offset:2px}.day.today .dl{color:var(--pri-ink)}
+.badges{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.badge{position:relative;overflow:hidden;display:flex;gap:10px;align-items:center;padding:11px;border-radius:20px;border:1.5px dashed var(--line);color:var(--mut)}
+.badge .bi{flex:0 0 42px;height:42px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:var(--pri2);color:var(--mut)}
+.badge b{display:block;font-size:14px;line-height:1.3;color:var(--ink)}.badge small{font-size:12px;line-height:1.3;display:block}
+.badge.earned{border:1.5px solid var(--gline);background:var(--glass);color:var(--ink);box-shadow:0 16px 30px -20px var(--glow)}
+.badge.earned .bi{color:var(--on);background:linear-gradient(135deg,var(--pri),var(--pri3));box-shadow:0 8px 18px -6px var(--glow)}
+.badge.earned:after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:shimmer 5.5s ease-in-out infinite}
+.sk{margin:12px 0}.sk div.l{display:flex;justify-content:space-between;font-weight:700;font-size:14px}.sk .lv{font-family:var(--fd);color:var(--pri-ink)}
+/* color picker */
+.swatches{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.sw{width:44px;height:44px;min-height:44px;margin:0;padding:0;border-radius:50%;background:var(--c);border:3px solid var(--card);box-shadow:0 0 0 1.5px var(--line),0 8px 16px -8px var(--c);position:relative}
+.sw.on{box-shadow:0 0 0 3px var(--ink),0 8px 20px -6px var(--c)}
+.sw:hover{filter:none;transform:scale(1.08)}
+.sw.custom{display:block;overflow:hidden;background:conic-gradient(#f43f5e,#f59e0b,#84cc16,#06b6d4,#6366f1,#d946ef,#f43f5e);cursor:pointer}
+.sw.custom input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;padding:0;cursor:pointer}
+.prev{display:flex;gap:6px;margin:6px 0}.prev i{flex:1;height:26px;border-radius:9px;border:1px solid var(--line)}
+.prevcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin:10px 0 4px}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center}.prevcard .btn{margin-top:8px;min-height:42px}
+.hint-ar{color:var(--mut);font-size:14px}
+/* flashcard */
+.story{font-size:18px;line-height:1.95;text-align:left;margin:10px 0}.story p{margin:0 0 10px}
+button.gw{display:inline;width:auto;min-height:0;margin:0;padding:0 5px;border-radius:7px;background:var(--pri2);color:var(--ink);box-shadow:none;font:inherit;font-weight:700;border:0;border-bottom:2px dotted var(--pri4);filter:none}
+.glbox{background:var(--pri2);border-radius:16px;padding:11px 14px;margin:6px 0;border-inline-start:4px solid var(--pri4);min-height:48px}
+.fmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.fscene{perspective:1100px;cursor:pointer;margin:6px 0 4px}
+.fcard{position:relative;min-height:300px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.9,.3,1)}
+.fcard.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;padding:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;overflow:hidden}
+.face.front{background:linear-gradient(160deg,var(--card),var(--pri2));border:1px solid var(--gline);box-shadow:0 30px 50px -28px var(--shadow),inset 0 1px 0 #fff}
+.face.front:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(closest-side,var(--glow2),transparent);top:-70px;inset-inline-end:-60px}
+.face.back{transform:rotateY(180deg);background:linear-gradient(160deg,var(--pri),var(--pri3));color:var(--on);box-shadow:0 30px 56px -24px var(--glow)}
+.face .w{font-family:var(--fd);font-size:38px;font-weight:700;direction:ltr;position:relative;letter-spacing:-.5px;line-height:1.2}
+.face .hint{color:var(--mut);position:relative}
+.face .mean{font-size:30px;font-weight:800;line-height:1.3}
+.face .ex{direction:ltr;font-family:var(--fd);font-size:16px;background:rgba(255,255,255,.18);border-radius:14px;padding:8px 14px}
+.face .exa{font-size:15px;opacity:.95}
+#vnav.hid{display:none}
+/* misc */
+.founder{text-align:center;margin:22px 0 6px;color:var(--mut);font-size:13px;line-height:1.6;direction:ltr}.founder b{display:block;color:var(--ink);font-size:16px;font-weight:700;font-family:var(--fd)}
+.about h3{margin:18px 0 4px;color:var(--pri-ink)}.about p{margin:4px 0}
+.lvlcard .ic{color:var(--pri-ink)}
+.ct{display:flex;align-items:center;gap:8px}.ct .ic{width:20px;height:20px;color:var(--pri-ink)}
+ul{padding-inline-start:20px}li{margin:4px 0}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
+@keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes drift{from{transform:translateX(-10px)}to{transform:translateX(14px)}}
+@keyframes twinkle{0%,100%{opacity:0;transform:translateY(0) scale(.6)}50%{opacity:.75;transform:translateY(-10px) scale(1)}}
+@keyframes shimmer{0%,60%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.sparkles{display:none}}
+</style>
+</head>
+<body>
+<div class="sparkles" aria-hidden="true"><i style="left:8%;top:12%;animation-delay:0s"></i><i style="left:22%;top:70%;animation-delay:1.2s"></i><i style="left:35%;top:28%;animation-delay:2.4s"></i><i style="left:48%;top:88%;animation-delay:0.6s"></i><i style="left:60%;top:15%;animation-delay:3.1s"></i><i style="left:72%;top:55%;animation-delay:1.8s"></i><i style="left:85%;top:30%;animation-delay:4s"></i><i style="left:92%;top:78%;animation-delay:2.2s"></i><i style="left:15%;top:45%;animation-delay:3.6s"></i><i style="left:40%;top:60%;animation-delay:4.4s"></i><i style="left:67%;top:92%;animation-delay:0.9s"></i><i style="left:78%;top:8%;animation-delay:2.9s"></i><i style="left:5%;top:85%;animation-delay:5s"></i><i style="left:55%;top:40%;animation-delay:1.5s"></i></div>
+<div id="app"></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyDOGdShyBaap18JcIrdlPV_Onk3omkDDQo",
+  authDomain: "eenglish-platform.firebaseapp.com",
+  projectId: "eenglish-platform",
+  storageBucket: "eenglish-platform.firebasestorage.app",
+  messagingSenderId: "84841472405",
+  appId: "1:84841472405:web:1ca212aaf51bd90e21169c"
+});
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+/* ---------- content ---------- */
+const GOALS = {
+  travel:{t:"أسافر وأتكلم بثقة",tiles:["🧳","🎫","✈️","🗺️","🏨","🌍"]},
+  study:{t:"أذاكر وأنجح في دراستي",tiles:["📚","✏️","🏫","📝","🎓","🏆"]},
+  job:{t:"أشتغل أو أترقّى",tiles:["💼","📧","🤝","📊","🏢","🚀"]},
+  talk:{t:"أتكلم بطلاقة",tiles:["🗣️","☕","👥","🎤","💬","🌟"]},
+  media:{t:"أفهم أفلام وأغاني",tiles:["🎬","🎧","🍿","📺","🎵","⭐"]},
+  online:{t:"أتواصل مع ناس من العالم",tiles:["💻","🌐","📱","🎮","🧑‍🤝‍🧑","🌈"]}
+};
+const TONES = {
+  firm:{hi:n=>`يلا يا ${n}، النهارده شغل جاد.`,first:"أول خطوة اتعملت. كمّلي من غير تأجيل.",done:"تمام. التالي."},
+  fun:{hi:n=>`أهلًا يا ${n}! جاهزة نلعب بالإنجليزي؟ 🎉`,first:"عاش! خلّصتي أول خطوة نحو هدفك 🎉",done:"جامد! خطوة كمان في الجيب ✨"},
+  balanced:{hi:n=>`أهلًا يا ${n}، خطوة بخطوة.`,first:"برافو، خلّصتي أول خطوة نحو هدفك.",done:"أحسنتي، خلّصتي المهمة."}
+};
+const PLAN = [
+  {id:"vocab",t:"كلمات جديدة",ready:true},{id:"grammar",t:"قاعدة النهارده",ready:true},{id:"read",t:"قراءة قصيرة",ready:true},
+  {id:"listen",t:"استماع"},{id:"speak",t:"تكلّم"},{id:"day",t:"يوم الإنجليزي بتاعي"}
+];
+const SECTIONS = [["📚","Vocabulary",true],["🤖","ChatBook AI"],["🎧","Listen"],["📖","Read",true],["🗣️","Speak"],["✍️","Grammar",true],["🌤️","My English Day"],["📅","Weekly Review"],["🗓️","My Schedule"],["👥","Group Learning"]];
+const W = (w,m,e,ea)=>({w,m,e,ea});
+const PACKS = {
+  student:[W("homework","واجب","I finish my homework at night.","بخلّص واجبي بالليل."),W("exam","امتحان","The exam is on Sunday.","الامتحان يوم الأحد."),W("lecture","محاضرة","The lecture starts at nine.","المحاضرة بتبدأ ٩."),W("subject","مادة","Math is my favorite subject.","الرياضيات مادتي المفضلة."),W("grade","درجة","I got a good grade.","جبت درجة كويسة."),W("library","مكتبة","We study in the library.","بنذاكر في المكتبة."),W("teacher","مدرس","My teacher is kind.","مدرسي لطيف."),W("notebook","كشكول","I lost my notebook.","ضيّعت كشكولي."),W("deadline","موعد التسليم","The deadline is tomorrow.","موعد التسليم بكرة."),W("practice","تمرين","Practice makes perfect.","التمرين بيصنع الإتقان.")],
+  work:[W("meeting","اجتماع","The meeting is at ten.","الاجتماع الساعة ١٠."),W("deadline","موعد التسليم","I miss no deadline.","مبفوتش موعد تسليم."),W("manager","مدير","My manager is helpful.","مديري متعاون."),W("report","تقرير","I wrote a report.","كتبت تقرير."),W("schedule","جدول","Check the schedule.","بصّي على الجدول."),W("client","عميل","The client called.","العميل اتصل."),W("email","إيميل","I sent an email.","بعتّ إيميل."),W("salary","مرتب","The salary is fair.","المرتب معقول."),W("team","فريق","Our team is great.","فريقنا ممتاز."),W("project","مشروع","This project is new.","المشروع ده جديد.")],
+  general:[W("breakfast","فطار","I eat breakfast at eight.","باكل الفطار ٨."),W("friend","صديق","She is my friend.","هي صديقتي."),W("weather","الجو","The weather is nice.","الجو حلو."),W("travel","سفر","I love to travel.","بحب السفر."),W("family","عائلة","I love my family.","بحب عيلتي."),W("market","سوق","We go to the market.","بنروح السوق."),W("watch","يشاهد","I watch movies.","بتفرج على أفلام."),W("learn","يتعلّم","I learn every day.","بتعلّم كل يوم."),W("happy","سعيد","I am happy today.","أنا سعيدة النهارده."),W("future","مستقبل","The future is bright.","المستقبل مشرق.")]
+};
+const LEVELS=[["beginner","مبتدئة"],["elementary","أساسي"],["intermediate","متوسط"],["advanced","متقدم"]];
+const PROBLEMS=[["listen","مبفهمش لما حد يتكلم"],["speak","مبعرفش أتكلم"],["vocab","كلماتي قليلة"],["grammar","القواعد صعبة"],["shy","بتكسف"],["time","مفيش وقت"],["motivation","بتحمّس وبقطع"]];
+const TEACHERS=[["firm","حازم"],["fun","مرح"],["balanced","متوازن"],["custom","أحدد بنفسي"]];
+const THEMES=[["lavender","Lavender Dream"],["sage","Sage Energy"],["peach","Peach Glow"],["midnight","Midnight Focus"]];
+const MINS=[["15","15 دقيقة"],["30","30 دقيقة"],["45","45 دقيقة"],["60","60 دقيقة"]];
+
+/* ---------- CEFR placement: data ---------- */
+const LV=["Pre-A1","A1","A2","B1","B2","C1"];
+const LVN={"Pre-A1":"Starter — في البداية",A1:"Beginner — مبتدئة",A2:"Elementary — أساسي",B1:"Intermediate — متوسط",B2:"Upper-Intermediate — فوق المتوسط",C1:"Advanced — متقدم"};
+const LVD=[
+  "محتاجة نبدأ من الأساسيات: الكلمات الشائعة والجمل البسيطة جدًا.",
+  "بتفهمي وتستخدمي جمل بسيطة جدًا عن نفسك وعن حاجات يومية معروفة.",
+  "بتفهمي جمل شائعة وتتعاملي في مواقف بسيطة زي التسوق والسفر والعيلة.",
+  "بتتعاملي مع أغلب مواقف السفر والشغل، وتقدري تحكي تجربة وتكتبي بشكل بسيط ومتصل.",
+  "بتفهمي نصوص معقدة نسبيًا وتتكلمي وتكتبي بشكل واضح ومقبول في مواضيع كتير.",
+  "بتفهمي نصوص صعبة وطويلة وتعبّري بمرونة وبشكل منظم في الدراسة والشغل."
+];
+const SK_NAMES={grammar:"Grammar",vocab:"Vocabulary",reading:"Reading",listening:"Listening",writing:"Writing"};
+const LEVEL_MAP=["beginner","beginner","elementary","intermediate","advanced","advanced"];
+const Q=(lvl,q,o,a)=>({lvl,q,o,a});
+const PT={
+  grammar:[
+    Q(1,"She ___ a teacher.",["is","am","are","be"],0),
+    Q(1,"I ___ coffee every morning.",["drink","drinks","drinking","drank"],0),
+    Q(1,"___ you like pizza?",["Do","Does","Are","Is"],0),
+    Q(1,"There ___ two books on the table.",["are","is","am","be"],0),
+    Q(2,"Yesterday we ___ to the cinema.",["went","go","goes","going"],0),
+    Q(2,"My brother is ___ than me.",["taller","tall","tallest","more tall"],0),
+    Q(2,"Be quiet! The baby ___.",["is sleeping","sleeps","sleep","slept"],0),
+    Q(2,"We haven't got ___ milk.",["any","some","a","an"],0),
+    Q(3,"I ___ in this city since 2020.",["have lived","live","lived","am living"],0),
+    Q(3,"If it rains tomorrow, we ___ at home.",["will stay","would stay","stayed","had stayed"],0),
+    Q(3,"The film was ___ boring that we left early.",["so","such","very","too"],0),
+    Q(3,"You ___ wear a seatbelt. It's the law.",["must","might","would","can't"],0),
+    Q(4,"If I ___ more time, I would learn Spanish.",["had","have","would have","will have"],0),
+    Q(4,"The bridge ___ in 1998.",["was built","built","has built","is building"],0),
+    Q(4,"I wish I ___ speak French.",["could","can","would","will"],0),
+    Q(4,"By the time we arrived, the film ___.",["had already started","has already started","already starts","was already start"],0),
+    Q(5,"Had I known about the delay, I ___ earlier.",["would have left","would leave","had left","will leave"],0),
+    Q(5,"Not only ___ late, but he also forgot the documents.",["did he arrive","he arrived","arrived he","he did arrive"],0),
+    Q(5,"It's high time we ___ the problem seriously.",["took","take","will take","have taken"],0),
+    Q(5,"Hardly ___ the house when it started to rain.",["had she left","she had left","did she leave","she left"],0)
+  ],
+  vocab:[
+    Q(1,"I drink ___ with milk in the morning.",["tea","table","shoe","door"],0),
+    Q(1,"The opposite of 'hot' is ___.",["cold","old","new","big"],0),
+    Q(1,"My mother's sister is my ___.",["aunt","uncle","cousin","niece"],0),
+    Q(2,"Please ___ the lights when you leave the room.",["turn off","turn on","turn up","take off"],0),
+    Q(2,"It's very ___ today, so take an umbrella.",["rainy","sunny","hot","dry"],0),
+    Q(2,"A person who cooks in a restaurant is a ___.",["chef","pilot","nurse","farmer"],0),
+    Q(3,"She was so ___ about the exam that she couldn't sleep.",["anxious","generous","careless","modest"],0),
+    Q(3,"We had to ___ the meeting until next week because the manager was ill.",["postpone","prevent","deliver","invent"],0),
+    Q(3,"I always use this car because it's very ___ and never breaks down.",["reliable","thirsty","flexible","tidy"],0),
+    Q(4,"The company decided to ___ its factory to a cheaper country.",["relocate","rotate","regulate","recall"],0),
+    Q(4,"The evidence was ___, so the judge could not reach a decision.",["inconclusive","impatient","inevitable","informal"],0),
+    Q(4,"It was a ___ decision, made without thinking about the consequences.",["hasty","tasty","steady","faint"],0),
+    Q(5,"The new tax could ___ the survival of many small businesses.",["jeopardise","applaud","rehearse","resemble"],0),
+    Q(5,"Her speech contained several ___ remarks that offended some guests.",["derogatory","hospitable","sparse","lucrative"],0),
+    Q(5,"The minister gave an ___ answer and avoided the real question.",["evasive","exhaustive","vigorous","frugal"],0)
+  ],
+  reading:[
+    {lvl:1,text:"Tom is a student. He gets up at seven. He eats bread and eggs for breakfast. Then he goes to school by bus. School starts at eight.",
+     qs:[Q(1,"How does Tom go to school?",["By bus","By car","On foot","By bike"],0),Q(1,"What does Tom eat for breakfast?",["Bread and eggs","Rice and milk","Only tea","Fruit"],0)]},
+    {lvl:2,text:"Dear Nadia, I'm sorry I can't come to your party on Friday because I have to visit my grandmother in Tanta. Can we meet on Saturday afternoon instead? I'll bring a cake. Love, Hana",
+     qs:[Q(2,"Why can't Hana come on Friday?",["She is visiting her grandmother.","She is ill.","She has an exam.","She is working."],0),Q(2,"What does Hana suggest?",["Meeting on Saturday afternoon","Meeting on Friday evening","Calling on Sunday","Going to Tanta together"],0)]},
+    {lvl:3,text:"Last year, Omar started cycling to work instead of driving. At first it was difficult because the roads were busy and he got tired quickly. However, after a month he felt healthier and saved money on petrol. Now he even cycles at the weekend with a group of friends.",
+     qs:[Q(3,"Why was cycling difficult for Omar at first?",["The roads were busy and he got tired.","He didn't have a bike.","The journey was too long.","He was ill."],0),Q(3,"What do we learn about Omar now?",["He enjoys cycling, even at weekends.","He has stopped cycling.","He prefers driving.","He cycles alone every day."],0)]},
+    {lvl:4,text:"Although online shopping is often seen as more convenient, it has drawbacks that people rarely mention. Returning products can be time-consuming, and the packaging produces a large amount of waste. Moreover, small local shops, unable to compete with low prices, are closing in many towns.",
+     qs:[Q(4,"What is the writer's main point?",["Online shopping has disadvantages that people often ignore.","Online shopping is cheaper than local shops.","Local shops are better than supermarkets.","People should never buy online."],0),Q(4,"In the text, 'drawbacks' means ___.",["disadvantages","discounts","deliveries","designs"],0)]},
+    {lvl:5,text:"The notion that creativity thrives on unlimited freedom is, according to psychologist Lena Ortiz, largely a myth. Her studies suggest that moderate constraints, such as tight deadlines or limited materials, compel people to abandon habitual solutions and explore unfamiliar ones. Freedom, she argues, is valuable only once those boundaries have prompted real invention.",
+     qs:[Q(5,"What is Ortiz's view of creativity?",["Some limits can encourage new ideas.","Creativity needs no rules at all.","Deadlines always reduce creativity.","Only experts can be creative."],0),Q(5,"What does 'habitual solutions' refer to?",["Ideas people usually rely on without thinking","Solutions that are expensive","Ideas that are completely new","Methods taught in schools only"],0)]}
+  ],
+  listening:[
+    {lvl:1,text:"Hello, my name is Sara. I am twenty years old. I live in Cairo with my family. I have one brother.",
+     qs:[Q(1,"How old is Sara?",["20","12","25","30"],0),Q(1,"Who does Sara live with?",["Her family","Her friends","Her brother only","Nobody"],0)]},
+    {lvl:2,text:"Excuse me, what time does the train to Alexandria leave? It leaves at half past nine, from platform three. Thank you. And how much is the ticket? It is forty pounds.",
+     qs:[Q(2,"Which platform does the train leave from?",["Platform 3","Platform 4","Platform 9","Platform 40"],0),Q(2,"How much is the ticket?",["40 pounds","14 pounds","30 pounds","90 pounds"],0)]},
+    {lvl:3,text:"Hi Mona, it's Karim. I'm calling about Saturday. I know we planned to go to the beach, but the weather forecast says it will rain all day. So I think we should visit the museum instead. Call me back before six if you disagree.",
+     qs:[Q(3,"Why is Karim calling?",["To change the plan because of the weather","To cancel the trip forever","To invite Mona to a party","To ask for the museum address"],0),Q(3,"What should Mona do if she doesn't agree?",["Call him before six","Send him an email tomorrow","Go to the beach alone","Meet him at the museum"],0)]},
+    {lvl:4,text:"Many people think that working from home saves time, and it's true that you avoid the commute. However, a recent survey found that employees at home often work longer hours, because they find it hard to switch off. Some companies are now introducing rules that forbid sending emails after seven in the evening.",
+     qs:[Q(4,"What is the speaker's main point?",["Working from home can lead to longer working hours","Working from home saves a lot of money","Offices are too expensive","Employees dislike email"],0),Q(4,"What are some companies doing?",["Banning work emails after seven in the evening","Closing their offices","Paying employees more","Reducing the working week"],0)]},
+    {lvl:5,text:"The report doesn't argue that remote work should be abandoned. Rather, it suggests that its benefits have been overstated by those who rarely consider the cost to team cohesion. What the authors really want is a more nuanced debate, one that weighs productivity gains against the erosion of informal learning that happens when colleagues share an office.",
+     qs:[Q(5,"What do the authors want?",["A balanced discussion of remote work","To stop remote work completely","To increase productivity","To remove offices"],0),Q(5,"According to the speaker, what is lost when colleagues don't share an office?",["Informal learning","Office rent","Working hours","Email contact"],0)]}
+  ],
+  writing:[
+    {target:40,en:"Write about your last weekend. Where did you go? Who were you with? What did you do? (about 40–70 words)",ar:"اكتبي عن آخر weekend: رحتي فين؟ كنتي مع مين؟ عملتي إيه؟"},
+    {target:90,en:"Some people think students should study at home online instead of going to school. Do you agree or disagree? Give reasons and examples. (about 90–140 words)",ar:"فيه ناس شايفة إن الطلبة يذاكروا من البيت أونلاين بدل المدرسة. موافقة ولا لأ؟ اكتبي أسبابك وأمثلة."}
+  ]
+};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function mkItem(skill,lvl,q,o,a,ctx,id){const idx=shuffle(o.map((_,i)=>i));return{id,skill,lvl,q,opts:idx.map(i=>o[i]),correct:idx.indexOf(a),ctx};}
+function buildItems(){
+  const out=[];let n=0;
+  PT.grammar.forEach(x=>out.push(mkItem("grammar",x.lvl,x.q,x.o,x.a,null,"g"+(n++))));
+  PT.vocab.forEach(x=>out.push(mkItem("vocab",x.lvl,x.q,x.o,x.a,null,"v"+(n++))));
+  PT.reading.forEach(p=>p.qs.forEach(x=>out.push(mkItem("reading",p.lvl,x.q,x.o,x.a,{type:"text",text:p.text},"r"+(n++)))));
+  PT.listening.forEach((c,ci)=>c.qs.forEach(x=>out.push(mkItem("listening",c.lvl,x.q,x.o,x.a,{type:"clip",clip:ci},"l"+(n++)))));
+  return out;
+}
+
+/* ---------- CEFR placement: scoring ---------- */
+function perLevel(items,ans,skill){
+  const per=[null];for(let L=1;L<=5;L++)per.push({c:0,n:0});
+  items.filter(i=>i.skill===skill).forEach(i=>{per[i.lvl].n++;if(ans[i.id]===i.correct)per[i.lvl].c++;});
+  return per;
+}
+// مستوى المهارة: أعلى مستوى عدّى (>=70% من أسئلته) مع أداء >=60% في اللي تحته وفشل واحد على الأكتر تحته
+function skillLevel(per){
+  let best=0;
+  const passed=L=>per[L].n>0&&per[L].c>=Math.ceil(0.7*per[L].n);
+  for(let L=1;L<=5;L++){
+    if(!passed(L))continue;
+    let sum=0,fails=0;
+    for(let k=1;k<L;k++){sum+=per[k].n?per[k].c/per[k].n:1;if(!passed(k))fails++;}
+    const lowerAvg=L===1?1:sum/(L-1);
+    if(lowerAvg>=0.6&&fails<=1)best=L;
+  }
+  return best;
+}
+const CONN1=["and","but","so","because","then","also","or"];
+const CONN2=["however","although","while","when","after","before","since","if","unless","which","who","even though","as soon as","so that","instead"];
+const CONN3=["moreover","nevertheless","whereas","consequently","furthermore","therefore","despite","in addition","on the other hand","as a result","in spite of","not only","nonetheless","hence"];
+const wcount=t=>((t||"").toLowerCase().match(/[a-z']+/g)||[]).length;
+function analyzeText(t,target,cap){
+  const raw=(t||"").trim();
+  const words=raw.toLowerCase().match(/[a-z']+/g)||[];
+  const W=words.length;
+  if(W<5)return{W,target,level:null};
+  const low=raw.toLowerCase();
+  const sents=raw.split(/[.!?]+/).map(s=>s.trim()).filter(Boolean);
+  const S=Math.max(1,sents.length),avgLen=W/S;
+  const G=new Set(words).size/Math.sqrt(W);
+  const longR=words.filter(w=>w.length>=7).length/W;
+  const cnt=l=>l.reduce((n,c)=>n+(new RegExp("\\b"+c+"\\b").test(low)?1:0),0);
+  const c1=cnt(CONN1),c2=cnt(CONN2),c3=cnt(CONN3);
+  const cats=[
+    /\b(\w+ed|went|saw|did|met|ate|took|made|got|came|gave|bought|spent|felt|thought|told|ran|wrote|found|was|were)\b/,
+    /\b(have|has|had)\s+(been|gone|seen|done|made|taken|\w+ed)\b/,
+    /\bif\b[^.!?]*\b(would|will|could)\b|\bwould\s+have\b/,
+    /\b(is|are|was|were|been|be|being)\s+(\w+ed|made|taken|given|done|seen|known|built|written|chosen)\b/,
+    /\b(who|which|whose|whom)\b/,
+    /\b(can|could|should|must|might|may|would)\b/
+  ].reduce((n,r)=>n+(r.test(low)?1:0),0);
+  let err=0;
+  const m=(r,s)=>(s.match(r)||[]).length;
+  err+=m(/(^|[.!?]\s+)[a-z]/g,raw);
+  err+=m(/\bi\b/g,raw);
+  err+=m(/\b(he|she|it)\s+(go|have|do|like|want|play|live|work|study|eat|need|love|think|make|get)\b/gi,raw);
+  err+=m(/\b(i|we|they|you)\s+(is|has)\b/gi,raw);
+  err+=m(/\b(he|she|it)\s+(are|don't)\b/gi,raw);
+  err+=m(/\b(peoples|informations|childs|mans|advices|furnitures)\b/gi,raw);
+  err+=m(/\bmore\s+(better|easier|bigger|cheaper)\b/gi,raw);
+  err+=m(/\b(didn't|did not)\s+(went|saw|had|ate|took|made|got|came|gave)\b/gi,raw);
+  err+=m(/\bam\s+agree\b/gi,raw);
+  if(!/[.!?]\s*$/.test(raw))err++;
+  const errRate=err/W*100;
+  const estG=G<4?1:G<5?2:G<6?3:G<7?4:5;
+  const estL=longR<0.05?1:longR<0.09?2:longR<0.13?3:longR<0.18?4:5;
+  const lex=(estG+estL)/2;
+  const coh=(c3>=2&&c2>=2)?5:((c3>=1&&c2>=2)||c2>=3)?4:c2>=1?3:c1>=2?2:1;
+  let syn=cats<=1?1:cats===2?2:cats===3?3:cats<=5?4:5;
+  if(avgLen<6)syn=Math.min(syn,2);
+  const feature=0.35*syn+0.30*lex+0.35*coh;
+  const pen=errRate>10?1.5:errRate>6?1:errRate>3?0.5:0;
+  let level=Math.round(feature-pen);
+  const ratio=W/target;
+  if(ratio<0.5)level=Math.min(level,1);else if(ratio<0.75)level=Math.min(level,2);
+  level=Math.max(1,Math.min(cap,level));
+  return{W,target,level,syn,lex:Math.round(lex*10)/10,coh,errRate:Math.round(errRate*10)/10,c2,c3,cats};
+}
+function scoreWriting(texts){
+  const a=analyzeText(texts[0],PT.writing[0].target,3);
+  const b=analyzeText(texts[1],PT.writing[1].target,5);
+  let level=null;
+  if(a.level!==null&&b.level!==null)level=Math.round(0.35*a.level+0.65*b.level);
+  else if(b.level!==null)level=b.level;
+  else if(a.level!==null)level=a.level;
+  return{level,a,b};
+}
+function buildResult(items,ans,wt,skipL){
+  const skills={},counts={},nq={};
+  for(const s of["grammar","vocab","reading","listening"]){
+    if(s==="listening"&&skipL){skills[s]=-1;continue;}
+    const per=perLevel(items,ans,s);
+    skills[s]=skillLevel(per);
+    counts[s]={};nq[s]=0;
+    for(let L=1;L<=5;L++){counts[s][L]=per[L].c+"/"+per[L].n;nq[s]+=per[L].n;}
+  }
+  const core=Object.values(skills).filter(v=>v>=0).sort((x,y)=>x-y);
+  const med=core[Math.floor((core.length-1)/2)];
+  let overall=Math.min(med,core[0]+1);
+  const reasons=[];
+  reasons.push("المستوى العام اتحسب من Grammar وVocabulary وReading"+(skipL?"":" وListening")+": بناخد القيمة الوسطى (المتحفظة) بينهم.");
+  if(overall<med)reasons.push("وطلّعنا "+LV[overall]+" مش "+LV[med]+" لأن أضعف مهارة عندك ("+LV[core[0]]+") بتحدّ من المستوى العام، ومابنعدّيش أضعف مهارة بأكتر من مستوى واحد.");
+  reasons.push("كل مستوى بيعدّي لو جاوبتي صح على 70% على الأقل من أسئلته، وبأداء 60% أو أكتر في المستويات اللي تحته. سؤال واحد صح من مستوى أعلى مابينقلكيش له.");
+  const w=scoreWriting(wt);
+  const wnotes=[];
+  if(w.level===null){wnotes.push("ماكتبتيش إجابة كافية، فالكتابة مش مُقيَّمة ومابتأثرش على المستوى.");}
+  else{
+    if(w.level<=overall-2){overall-=1;reasons.push("نزّلنا المستوى العام مستوى واحد لأن الكتابة ("+LV[w.level]+") أقل من باقي المهارات بمستويين أو أكتر.");}
+    else reasons.push("الكتابة ("+LV[w.level]+") مارفعتش المستوى ولا خفّضته. الكتابة بتعدّل لتحت بس.");
+    [[w.a,"المهمة 1"],[w.b,"المهمة 2"]].forEach(([x,n])=>{
+      if(x.level===null)wnotes.push(n+": مفيش إجابة كافية.");
+      else wnotes.push(n+": "+x.W+" كلمة (المطلوب "+x.target+"+)، تراكيب ("+x.cats+"/6)، أدوات ربط متقدمة ("+(x.c2+x.c3)+")، أخطاء ظاهرة "+x.errRate+" لكل 100 كلمة.");
+    });
+  }
+  skills.writing=w.level===null?-1:w.level;
+  const names=Object.keys(SK_NAMES).filter(k=>skills[k]>=0);
+  const strengths=names.filter(k=>skills[k]>=Math.max(overall,1)&&(overall>=1||skills[k]>=2));
+  const improve=names.filter(k=>skills[k]<overall||skills[k]===Math.min(...names.map(n=>skills[n])));
+  const REC={
+    grammar:"Grammar: راجعي دروس القواعد بمستواك وكرري تمارينها قبل ما تطلعي لأعلى.",
+    vocab:"Vocabulary: كملي جلسة كلمات يوميًا، 5 كلمات جديدة كل يوم بتفرق في شهر.",
+    reading:"Reading: اقري نصًا قصيرًا بمستواك يوميًا، وحاولي تخمني الكلمة الصعبة من السياق قبل ما تترجميها.",
+    listening:"Listening: اسمعي إنجليزي بطيء ومبسّط وأعيدي المقطع أكتر من مرة، وركزي على الأرقام والأسماء.",
+    writing:"Writing: اكتبي 3–5 جمل كل يوم عن يومك، وحاولي تربطيهم بـ because وbut وhowever."
+  };
+  const recs=[...new Set(improve)].map(k=>REC[k]);
+  if(!recs.length)recs.push("كملي على خطتك اليومية، وأعيدي الاختبار بعد شهر أو شهرين عشان تتابعي تطورك.");
+  return{overall,skills,counts,nq,reasons,wnotes,strengths,improve:[...new Set(improve)],recs,skippedListening:!!skipL};
+}
+
+/* ---------- helpers ---------- */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const dayNum = s => Math.floor(Date.parse(s+"T00:00:00Z")/86400000);
+const tone = p => TONES[p.teacher] || TONES.balanced;
+const planLen = p => Math.min(6, Math.max(1, Math.round((p.minutes||30)/15)));
+function authError(c){
+  return ({"auth/email-already-in-use":"الإيميل ده مسجّل قبل كده. جرّبي تسجيل الدخول.",
+    "auth/invalid-email":"الإيميل مش مكتوب صح.","auth/weak-password":"كلمة السر ضعيفة، اكتبي 6 حروف على الأقل.",
+    "auth/invalid-credential":"الإيميل أو كلمة السر غلط.","auth/user-not-found":"مفيش حساب بالإيميل ده.",
+    "auth/wrong-password":"كلمة السر غلط.","auth/unauthorized-domain":"الدومين ده مش مضاف في Firebase (Authorized domains).",
+    "auth/network-request-failed":"مفيش نت. جرّبي تاني."})[c] || "حصلت مشكلة. جرّبي تاني.";
+}
+
+/* ---------- theme engine: one favourite colour -> a full palette ---------- */
+const DEF_COLOR="#8b6fe8";
+const LEGACY={lavender:["#8b6fe8",0],sage:["#3f9d62",0],peach:["#ee7d56",0],midnight:["#7f8cff",1]};
+const SWATCHES=[["#8b6fe8","بنفسجي"],["#3b82f6","أزرق"],["#0ea5e9","سماوي"],["#14b8a6","تركواز"],["#3f9d62","أخضر"],["#f5b301","أصفر"],["#f97316","برتقالي"],["#ef4444","أحمر"],["#ec4899","وردي"],["#a16207","عسلي"],["#64748b","رمادي"]];
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+function hexToHsl(hex){
+  const n=parseInt(hex.slice(1),16),r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255;
+  const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let H=0;
+  if(d){H=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;H*=60;if(H<0)H+=360;}
+  const L=(mx+mn)/2;return [H,d?d/(1-Math.abs(2*L-1)):0,L];
+}
+function hslHex(h,s,l){
+  h=((h%360)+360)%360;s=clamp(s,0,1);l=clamp(l,0,1);
+  const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;
+  const [r,g,b]=h<60?[c,x,0]:h<120?[x,c,0]:h<180?[0,c,x]:h<240?[0,x,c]:h<300?[x,0,c]:[c,0,x];
+  return "#"+[r,g,b].map(v=>Math.round((v+m)*255).toString(16).padStart(2,"0")).join("");
+}
+function lumHex(hex){
+  const [r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4));
+  return .2126*r+.7152*g+.0722*b;
+}
+const contrast=(a,b)=>{const x=lumHex(a),y=lumHex(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+const rgba=(hex,a)=>{const n=parseInt(hex.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`;};
+function fit(h,s,l,bgs,min,dir){
+  const list=[].concat(bgs);let x=l,c=hslHex(h,s,x);
+  for(let i=0;i<90&&Math.min(...list.map(b=>contrast(c,b)))<min;i++){x=clamp(x+dir*.01,0,1);c=hslHex(h,s,x);}
+  return c;
+}
+const DARKINK="#1b1636";
+function genPalette(hex,dark){
+  let [h,s,l]=hexToHsl(hex);
+  const gray=s<.12;s=gray?.07:clamp(s,.38,.92);
+  const t={};
+  // primary + readable text colour on it
+  let pl=dark?clamp(l,.6,.72):clamp(l,.4,.6),pri=hslHex(h,s,pl),on="#ffffff";
+  if(contrast(pri,"#ffffff")<4.5){
+    let x=pl;while(x>.3&&contrast(hslHex(h,s,x),"#ffffff")<4.5)x-=.01;
+    if(contrast(hslHex(h,s,x),"#ffffff")>=4.5&&pl-x<=.12){pri=hslHex(h,s,x);pl=x;}
+    else{on=DARKINK;pri=fit(h,s,pl,DARKINK,4.6,1);pl=hexToHsl(pri)[2];}
+  }
+  const shift=(h>=20&&h<=75)?-14:16;
+  let pri3=hslHex(h+(gray?0:shift),s,clamp(pl+(on===DARKINK?.07:0),0,.92));
+  if(on===DARKINK) pri3=fit(h+shift,s,hexToHsl(pri3)[2],DARKINK,4.6,1);
+  else pri3=fit(h+(gray?0:shift),s,pl,"#ffffff",4.5,-1);
+  t.pri=pri;t.pri3=pri3;t.on=on;
+  const bs=gray?.08:clamp(s*.9,.3,.85);
+  if(!dark){
+    t.bg=hslHex(h,bs,.965);t.bg2=hslHex(h,bs,.925);t.card=hslHex(h,gray?.08:.5,.995);
+    t.line=hslHex(h,gray?.08:clamp(s*.6,.2,.5),.87);t.ink=hslHex(h,gray?.12:.4,.13);
+    t.pri2=hslHex(h,gray?.1:clamp(s*.85,.3,.9),.915);
+    t.mut=fit(h,gray?.08:.22,.55,[t.bg2,t.pri2,t.line],4.7,-1);
+    t.priInk=fit(h,s,Math.min(pl,.46),[t.card,t.pri2,t.bg2],4.8,-1);
+    t.ok=fit(155,.6,.4,[t.card,t.pri2],4.6,-1);t.err=fit(350,.6,.48,[t.card,t.pri2],4.6,-1);
+    t.glass=rgba(t.card,.66);t.gline="rgba(255,255,255,.85)";t.shadow=rgba(hslHex(h,.5,.25),.32);
+    t.acc=hslHex(h+180,gray?.1:.55,.45);t.acc2=hslHex(h+180,.5,.93);
+  }else{
+    t.bg=hslHex(h,clamp(bs*.55,.06,.4),.085);t.bg2=hslHex(h,clamp(bs*.55,.06,.4),.055);
+    t.card=hslHex(h,clamp(bs*.5,.06,.34),.135);t.line=hslHex(h,clamp(bs*.4,.06,.3),.25);
+    t.ink=hslHex(h,.2,.95);t.pri2=hslHex(h,gray?.08:clamp(s*.5,.2,.5),.22);
+    t.mut=fit(h,.15,.7,[t.bg,t.card,t.pri2,t.line],4.7,1);
+    t.priInk=fit(h,s,.7,[t.card,t.pri2,t.bg],4.8,1);
+    t.ok=fit(155,.55,.6,[t.card,t.pri2],4.6,1);t.err=fit(350,.8,.7,[t.card,t.pri2],4.6,1);
+    t.glass=rgba(t.card,.58);t.gline="rgba(255,255,255,.1)";t.shadow="rgba(0,0,0,.6)";
+    t.acc=hslHex(h+180,gray?.1:.6,.68);t.acc2=hslHex(h+180,.3,.2);
+  }
+  t.pri4=fit(h,s,pl,[t.card,t.pri2],3,dark?1:-1);
+  t.glow=rgba(pri,dark?.5:.42);t.glow2=rgba(hslHex(h+(gray?0:shift/2),s,dark?.6:.7),dark?.32:.35);
+  t["ok-soft"]=rgba(t.ok,.13);t["err-soft"]=rgba(t.err,.11);
+  return t;
+}
+let _tk="";
+function applyTheme(hex,dark){
+  if(!/^#[0-9a-f]{6}$/i.test(hex||""))hex=DEF_COLOR;
+  hex=hex.toLowerCase();dark=!!dark;
+  const key=hex+(dark?"d":"l");if(key===_tk)return;_tk=key;
+  try{
+    const t=genPalette(hex,dark),vars={};
+    document.documentElement.dataset.theme=dark?"dark":"light";
+    for(const k in t){const n="--"+(k==="priInk"?"pri-ink":k);vars[n]=t[k];document.documentElement.style.setProperty(n,t[k]);}
+    try{localStorage.setItem("sbs_vars",JSON.stringify({vars,dark}));localStorage.setItem("sbs_c",JSON.stringify({c:hex,d:dark}));}catch(e){}
+    const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.bg;
+  }catch(e){}
+}
+function profColor(p){
+  if(p&&/^#[0-9a-f]{6}$/i.test(p.color||""))return [p.color,!!p.dark];
+  const L=LEGACY[p&&p.theme]||LEGACY.lavender;return [L[0],!!L[1]];
+}
+function themeNow(){
+  if(S.view==="wizard"&&S.wiz)return [S.wiz.color,S.wiz.dark];
+  if(S.view==="settings"&&S.set)return [S.set.color,S.set.dark];
+  if(S.profile)return profColor(S.profile);
+  try{const s=JSON.parse(localStorage.getItem("sbs_c"));if(s&&s.c)return [s.c,s.d];}catch(e){}
+  return [DEF_COLOR,false];
+}
+
+/* ---------- icons + small components ---------- */
+const IC={
+ home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+ chart:'<path d="M5 20v-8M12 20V5M19 20v-5"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+ sliders:'<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+ cards:'<rect x="4" y="6" width="12" height="14" rx="3"/><path d="M8 3h9a3 3 0 013 3v10"/>',
+ chat:'<path d="M5 4h14a2 2 0 012 2v9a2 2 0 01-2 2h-8l-5 4v-4H5a2 2 0 01-2-2V6a2 2 0 012-2z"/>',
+ phones:'<path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4.5" height="6" rx="1.8"/><rect x="16.5" y="14" width="4.5" height="6" rx="1.8"/>',
+ book:'<path d="M5 3h13v15H7a2 2 0 00-2 2z"/><path d="M5 20a2 2 0 002 1h11"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
+ pen:'<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14a5 5 0 014.5 5"/>',
+ flame:'<path d="M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ lock:'<rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ volume:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 010 7"/>',
+ flip:'<path d="M4 12a8 8 0 0113.5-5.8L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 01-13.5 5.8L4 15.5M4 20v-4.5h4.5"/>',
+ trophy:'<path d="M8 4h8v5a4 4 0 01-8 0z"/><path d="M8 6H4v1a4 4 0 004 4M16 6h4v1a4 4 0 01-4 4M12 13v4M8 20h8"/>',
+ sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>'
+};
+const icon=(n,c="")=>`<svg class="ic ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||""}</svg>`;
+const logo=()=>`<svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" style="stop-color:var(--pri)"/><stop offset="1" style="stop-color:var(--pri3)"/></linearGradient></defs><rect x="4" y="25" width="9" height="11" rx="3.2" fill="url(#lg)" opacity=".55"/><rect x="15.5" y="16" width="9" height="20" rx="3.2" fill="url(#lg)" opacity=".78"/><rect x="27" y="6" width="9" height="30" rx="3.2" fill="url(#lg)"/></svg>`;
+const SIC={Vocabulary:"cards","ChatBook AI":"chat",Listen:"phones",Read:"book",Speak:"mic",Grammar:"pen","My English Day":"sun","Weekly Review":"calendar","My Schedule":"clock","Group Learning":"users"};
+const TIC={vocab:"cards",grammar:"pen",read:"book",listen:"phones",speak:"mic",day:"sun"};
+const dsOf=n=>new Date(n*86400000).toISOString().slice(0,10);
+function streakOf(p){
+  const set=new Set(p.activeDays||[]);let d=dayNum(today());
+  if(!set.has(dsOf(d)))d--;let n=0;
+  while(set.has(dsOf(d))){n++;d--;}return n;
+}
+const stat=(ic,n,l,k)=>`<div class="stat ${k||""}"><span class="si">${icon(ic)}</span><b dir="ltr">${n}</b><small>${l}</small></div>`;
+const nav=a=>`<nav class="nav" aria-label="القائمة">${[["home","الرئيسية","home"],["progress","تقدّمك","chart"],["ptNav","مستواك","target"],["openSettings","إعداداتك","sliders"]].map(([act,t,ic])=>`<button class="${act===a?"on":""}" data-action="${act}" aria-label="${t}">${icon(ic)}<span>${t}</span></button>`).join("")}</nav>`;
+const ring=pct=>{const c=Math.round(264*pct/100);return `<svg class="ring" viewBox="0 0 100 100" role="img" aria-label="${pct}%"><circle class="rb" cx="50" cy="50" r="42"/><circle class="rf" cx="50" cy="50" r="42" stroke-dasharray="${c} 264" transform="rotate(-90 50 50)"/><text x="50" y="58">${pct}%</text></svg>`;};
+function colorPicker(scope,c,dark){
+  const cur=(c||DEF_COLOR).toLowerCase(),t=genPalette(cur,!!dark);
+  return `<div class="swatches">${SWATCHES.map(([hex,nm])=>`<button type="button" class="sw ${hex===cur?"on":""}" style="--c:${hex}" data-action="setColor" data-scope="${scope}" data-val="${hex}" aria-label="${nm}" title="${nm}"></button>`).join("")}
+  <label class="sw custom" title="لون تاني" aria-label="اختاري لون تاني"><input type="color" value="${cur}" data-colorbind="${scope}"></label></div>
+  <div class="row"><button type="button" class="opt ${!dark?"on":""}" data-action="setMode" data-scope="${scope}" data-val="0">فاتح</button><button type="button" class="opt ${dark?"on":""}" data-action="setMode" data-scope="${scope}" data-val="1">داكن</button></div>
+  <div class="prevcard"><b>معاينة</b><div class="prev"><i style="background:${t.pri}"></i><i style="background:${t.pri3}"></i><i style="background:${t.acc}"></i><i style="background:${t.pri2}"></i><i style="background:${t.bg2}"></i></div><div class="bar"><i style="width:62%"></i></div><div class="btn" aria-hidden="true">زرار بالألوان دي</div></div>
+  <p class="hint-ar">المنصة بتطلّع كل ألوانها من لونك: درجات، خلفيات، ونصوص مقروءة.</p>`;
+}
+
+/* ---------- state ---------- */
+const S = {view:"loading",mode:"login",authErr:"",toast:"",user:null,profile:null,wiz:null,vocab:null,set:null,errMsg:""};
+const newWiz = () => ({step:1,name:"",age:"",status:"",field:"",level:"",goal:"",problems:[],mode:"",time:"",minutes:"",noTimeReason:"",teacher:"",teacherCustom:"",hobbies:"",theme:"lavender",color:"#8b6fe8",dark:false,consent:false});
+
+/* ---------- views ---------- */
+const opts = (scope,key,list,sel,multi) => `<div class="opts">${list.map(([v,t])=>{
+  const on = multi ? (sel||[]).includes(v) : sel===v;
+  return `<button class="opt ${on?"on":""}" data-action="pick" data-scope="${scope}" data-key="${key}" data-val="${esc(v)}" ${multi?'data-multi="1"':""}>${esc(t)}</button>`;}).join("")}</div>`;
+const toast = () => S.toast ? `<div class="toast">${esc(S.toast)}</div>` : "";
+const founderLine = () => `<div class="founder">Founded by<b>Nourhan Fathy Ibrahim</b>Founder &amp; CEO of Step by Step</div>`;
+
+function vAuth(){
+  const su = S.mode==="signup";
+  return `${head(true)}${hero("balanced","Welcome to Step by Step!","Your English. Your Journey. Your Way.","")}<form id="authForm" class="card"><h2>${su?"إنشاء حساب":"تسجيل الدخول"}</h2>
+  <input id="email" type="email" placeholder="الإيميل" autocomplete="email">
+  <input id="password" type="password" placeholder="كلمة السر" autocomplete="${su?"new-password":"current-password"}">
+  ${S.authErr?`<div class="err" id="authErr">${esc(S.authErr)}</div>`:""}
+  <button type="submit">${su?"إنشاء حساب":"دخول"}</button>
+  <button type="button" class="alt" data-action="toggleAuth">${su?"عندي حساب":"مفيش عندي حساب"}</button></form>
+  <button class="alt" data-action="about">About Us</button>${founderLine()}`;
+}
+function vWizard(){
+  const w=S.wiz, n=w.step; let body="";
+  if(n===1) body=`<h2>اسمك وسنّك</h2><input data-bind="name" placeholder="اسمك" value="${esc(w.name)}"><input data-bind="age" type="number" inputmode="numeric" placeholder="سنّك" value="${esc(w.age)}">`;
+  if(n===2) body=`<h2>بتدرسي ولا بتشتغلي؟</h2>${opts("wiz","status",[["student","بدرس"],["work","بشتغل"],["other","غير ذلك"]],w.status)}<input data-bind="field" placeholder="في إيه؟ (اختياري)" value="${esc(w.field)}">`;
+  if(n===3) body=`<h2>مستواك الحالي</h2>${opts("wiz","level",LEVELS,w.level)}`;
+  if(n===4) body=`<h2>هدفك</h2>${opts("wiz","goal",Object.entries(GOALS).map(([k,g])=>[k,g.t]),w.goal)}`;
+  if(n===5) body=`<h2>أكبر عقبة (لحد 3)</h2>${opts("wiz","problems",PROBLEMS,w.problems,true)}`;
+  if(n===6) body=`<h2>بتحبي تتعلمي</h2>${opts("wiz","mode",[["solo","لوحدي"],["group","مع مجموعة"],["both","الاتنين"]],w.mode)}`;
+  if(n===7) body=`<h2>تقدري تذاكري 90 دقيقة في اليوم؟</h2>${opts("wiz","time",[["yes","أيوه"],["no","لأ"]],w.time)}
+    ${w.time==="no"?`<p>تمام، تقدري كام؟</p>${opts("wiz","minutes",MINS,w.minutes)}<input data-bind="noTimeReason" placeholder="السبب" value="${esc(w.noTimeReason)}">`:""}`;
+  if(n===8) body=`<h2>أسلوب مدرّسك</h2>${opts("wiz","teacher",TEACHERS,w.teacher)}${w.teacher==="custom"?`<input data-bind="teacherCustom" placeholder="وصفي الأسلوب" value="${esc(w.teacherCustom)}">`:""}`;
+  if(n===9) body=`<h2>هواياتك ولونك</h2><input data-bind="hobbies" placeholder="هواياتك" value="${esc(w.hobbies)}"><h3>اختاري لونك المفضل</h3>${colorPicker("wiz",w.color,w.dark)}`;
+  if(n===10) body=`<h2>آخر خطوة</h2><label><input type="checkbox" data-bind="consent" style="width:auto" ${w.consent?"checked":""}> أوافق على حفظ بياناتي لتخصيص التعلّم.</label>`;
+  const wl=WIZ_LINES[n-1];
+  return `${head()}${hero(styleOf(w.teacher),wl[0],"",wl[1])}<div class="card"><div class="seg" aria-hidden="true">${Array.from({length:10},(_,k)=>`<i class="${k<n?"on":""}"></i>`).join("")}</div><p class="step-n">${n} / 10</p>${toast()}${body}
+  <div class="row">${n>1?`<button class="alt" data-action="back">رجوع</button>`:""}
+  ${n<10?`<button data-action="next">التالي</button>`:`<button data-action="finish">ابدئي</button>`}</div></div>`;
+}
+const head=(tag,extra)=>`<div class="top ${tag?"c":""}"><div class="brand">${logo()}<div><h1>Step by Step</h1>${tag?`<small>Your English. Your Journey. Your Way.</small>`:""}</div></div>${extra||""}</div>`;
+function vHome(){
+  const p=S.profile,t=tone(p),g=GOALS[p.goal]||GOALS.talk,done=(p.today&&p.today.date===today())?p.today.done:[];
+  const len=planLen(p),tasks=PLAN.slice(0,len);
+  const last=(p.activeDays||[]).slice(-1)[0];
+  const gap=last?dayNum(today())-dayNum(last):0;
+  const banner=gap>=2?`<div class="banner">أهلًا بيكي تاني! كل إنجازاتك محفوظة، ونكمّل من حيث وقفنا.</div>`:"";
+  const first=p.stepsDone<=1&&!done.length?`<div class="banner">${esc(t.first)}</div>`:"";
+  const doneMsg=done.length?`<div class="banner">${esc(t.done)}</div>`:"";
+  const rows=tasks.map((k,i)=>{
+    const isDone=done.includes(k.id),unlocked=i===0||done.includes(tasks[i-1].id);
+    const cls=isDone?"done lit":(unlocked?"now":"locked");
+    const sa={vocab:"startVocab",grammar:"startGrammar",read:"startRead"}[k.id];
+    const act=isDone?`<span class="donetxt">${icon("check")}تمت</span>`:(!unlocked?"":(k.ready&&sa?`<button data-action="${sa}">ابدئي</button>`:`<button class="alt" data-action="startSoon">قريبًا</button>`));
+    const sub=!unlocked&&!isDone?"بتتفتح بعد اللي قبلها":"15 دقيقة";
+    return `<div class="task step ${cls}"><span class="node">${icon(!unlocked&&!isDone?"lock":(TIC[k.id]||"star"))}</span><span class="tt">${esc(k.t)}<small>${sub}</small></span><span class="act">${act}</span></div>`;}).join("");
+  const w=WELCOME[styleOf(p.teacher)];
+  const secs=SECTIONS.map(([i,n,r])=>{const a={Vocabulary:"startVocab",Grammar:"startGrammar",Read:"startRead"}[n];
+    return r&&a?`<button class="sec ready" data-action="${a}">${icon(SIC[n])}<span>${n}</span></button>`:`<div class="sec soon">${icon(SIC[n]||"star")}<span>${n}</span><small>قريبًا</small></div>`;}).join("");
+  return `${head(false,`<span class="pill" title="أيام متتالية">${icon("flame")}<span dir="ltr">${streakOf(p)}</span></span>`)}${toast()}${hero(styleOf(p.teacher),w[0],w[1],t.hi(p.name))}${banner}${first}${doneMsg}
+  <div class="stats">${stat("star",p.stepsDone||0,"خطوة")}${stat("flame",streakOf(p),"يوم ورا بعض","t2")}${stat("cards",(p.vocabSeen||[]).length,"كلمة")}</div>
+  <div class="cols"><div><div class="card o1"><h3 class="ct">${icon("sparkle")}خطة النهارده</h3><div class="path">${rows}</div></div>${plCard(p).replace("class=\"card","class=\"card o3")}</div>
+  <div>${sceneCard(p,g).replace("class=\"card","class=\"card o2")}<div class="card o4"><h3>الأقسام</h3><div class="grid">${secs}</div></div></div></div>
+  <div class="foot"><button class="ghost" data-action="about">About Us</button><button class="ghost" data-action="logout">خروج</button></div>${founderLine()}${nav("home")}`;
+}
+const badgesOf=p=>{const w=(p.vocabSeen||[]).length,st=streakOf(p),g=(p.grammarSeen||[]).length,sd=p.stepsDone||0,d=(p.activeDays||[]).length;
+  return [["star","أول خطوة","خلّصي أول مهمة",sd>=1],["cards","جامعة الكلمات","10 كلمات اتذاكرت",w>=10],["flame","على الطريق","3 أيام ورا بعض",st>=3],["pen","بداية القواعد","أول درس Grammar",g>=1],["target","عارفة مستواي","اعملي اختبار المستوى",!!p.placement],["calendar","أسبوع كامل","7 أيام نشاط",d>=7],["book","أول قصة","اقري قصة واحدة",(p.readSeen||[]).length>=1],["trophy","اللوحة كاملة","6 خطوات",sd>=6]];};
+const weekStrip=p=>{const set=new Set(p.activeDays||[]),t=dayNum(today()),L="حنثرخجس";
+  return `<div class="week">${[6,5,4,3,2,1,0].map(k=>{const dn=t-k,on=set.has(dsOf(dn));return `<div class="day ${on?"on":""} ${k===0?"today":""}"><span class="dl">${L[new Date(dn*86400000).getUTCDay()]}</span><span class="dd">${on?icon("check"):""}</span></div>`;}).join("")}</div>`;};
+function vProgress(){
+  const p=S.profile,n=Math.min(6,p.stepsDone||0),pct=Math.round(n/6*100),g=GOALS[p.goal]||GOALS.talk,B=badgesOf(p),got=B.filter(b=>b[3]).length;
+  const pl=p.placement;
+  const sk=pl?Object.keys(SK_NAMES).map(k=>{const v=pl.skills[k];return `<div class="sk"><div class="l"><span>${SK_NAMES[k]}</span><span class="lv" dir="ltr">${v<0?"—":LV[v]}</span></div><div class="bar"><i style="width:${v<0?0:Math.round(v/5*100)}%"></i></div></div>`;}).join(""):`<p>لسه معملتيش اختبار المستوى. بعد الاختبار هتشوفي مستواك في كل مهارة هنا.</p><button data-action="ptNav">ابدئي الاختبار</button>`;
+  return `${head(false)}<h2 style="margin:4px 2px 0">تقدّمك</h2>
+  <div class="cols"><div>
+  <div class="card"><div class="ringrow">${ring(pct)}<div><h3 style="margin:0">${esc(g.t)}</h3><p>${n} من 6 خطوات في لوحتك.</p><p>اللوحة بتكبر مع كل خطوة وعمرها ما بتتمسح.</p></div></div></div>
+  <div class="stats">${stat("star",p.stepsDone||0,"خطوة")}${stat("calendar",(p.activeDays||[]).length,"يوم نشاط","t2")}${stat("cards",(p.vocabSeen||[]).length,"كلمة")}</div>
+  <div class="card"><h3 class="ct">${icon("flame")}الأسبوع ده</h3>${weekStrip(p)}<p style="margin:10px 0 0">${streakOf(p)?`${streakOf(p)} يوم ورا بعض.`:"ابدئي النهارده وابني سلسلتك."} لو فاتك يوم، إنجازاتك محفوظة.</p></div>
+  </div><div>
+  <div class="card"><h3 class="ct">${icon("target")}مهاراتك</h3>${pl?`<small dir="ltr">Level ${LV[pl.overall]}</small>`:""}${sk}</div>
+  <div class="card"><h3 class="ct">${icon("trophy")}إنجازاتك <span class="chip" dir="ltr">${got} / ${B.length}</span></h3><div class="badges">${B.map(([ic,t,d,ok])=>`<div class="badge ${ok?"earned":""}"><span class="bi">${icon(ok?ic:"lock")}</span><span><b>${t}</b><small>${d}</small></span></div>`).join("")}</div></div>
+  </div></div>${nav("progress")}`;
+}
+function vVocab(){
+  const v=S.vocab;
+  if(!v.words.length) return `${head()}<div class="card"><h2>خلّصت كل الكلمات المتاحة</h2><p>هنضيف كلمات جديدة قريبًا.</p><button data-action="home">رجوع</button></div>`;
+  const c=v.words[v.i], last=v.i===v.words.length-1;
+  return `${head()}<div class="fmeta"><span class="chip" dir="ltr">${v.i+1} / ${v.words.length}</span><small>Vocabulary</small></div>
+  <div class="fscene" data-action="flip" role="button" tabindex="0" aria-label="اقلبي الكارت"><div class="fcard ${v.flip?"flipped":""}">
+    <div class="face front"><div class="w">${esc(c.w)}</div><small class="hint">اضغطي على الكارت لإظهار المعنى</small></div>
+    <div class="face back"><div class="mean">${esc(c.m)}</div><div class="ex">${esc(c.e)}</div><div class="exa">${esc(c.ea)}</div></div></div></div>
+  <div class="row"><button class="alt" data-action="speak">${icon("volume")}نطق</button><button class="alt" data-action="flip">${icon("flip")}اقلبي الكارت</button></div>
+  <div id="vnav" class="${v.flip?"":"hid"}">${last?`<button data-action="vfinish">خلّصت الجلسة</button>`:`<button data-action="vnext">التالية</button>`}</div>
+  <button class="ghost" style="width:100%" data-action="home">رجوع</button>`;
+}
+function vSettings(){
+  const s=S.set;
+  return `${head()}<div class="card"><h2>الإعدادات</h2><h3>وقتك اليومي</h3>${opts("set","minutes",[...MINS,["90","90 دقيقة"]],String(s.minutes))}
+  <h3>المدرّس</h3>${opts("set","teacher",TEACHERS,s.teacher)}<h3>لونك</h3>${colorPicker("set",s.color,s.dark)}
+  <button data-action="saveSettings">حفظ</button><button class="alt" data-action="ptStart">إعادة اختبار المستوى</button><button class="alt" data-action="home">رجوع</button></div>${nav("openSettings")}`;
+}
+function vAbout(){
+  return `${head()}<div class="card about" dir="ltr" style="text-align:left"><h2>About Us</h2>
+  <h3>Meet the Founder</h3>
+  <p><b style="font-size:18px">Nourhan Fathy Ibrahim</b></p>
+  <p style="color:var(--mut)">Founder &amp; CEO</p>
+  <p>Founder of Step by Step, an educational platform designed to make learning English more accessible, personalized, interactive, and enjoyable.</p>
+  <h3>Our Vision</h3>
+  <p>To make quality English education accessible to learners everywhere through personalized learning experiences and innovative educational technology.</p>
+  <h3>Our Mission</h3>
+  <p>To help learners develop their English skills step by step through practical learning, interactive activities, and personalized educational experiences.</p></div>
+  <button class="alt" data-action="aboutBack">رجوع</button>${founderLine()}`;
+}
+function vError(){ return `${head()}<div class="card"><h2>مشكلة</h2><p>${esc(S.errMsg)}</p><button data-action="retry">جرّبي تاني</button></div>`; }
+
+function render(){
+  const tc=themeNow(); applyTheme(tc[0],tc[1]);
+  const v = {loading:()=>`${head()}<p class="brand">جاري التحميل...</p>`,auth:vAuth,wizard:vWizard,home:vHome,vocab:vVocab,settings:vSettings,error:vError,about:vAbout,gram:vGram,ptintro:vPtIntro,ptq:vPtQ,read:vRead,ptresult:()=>vPtResult(S.pt.result),progress:vProgress}[S.view]();
+  const ap=document.getElementById("app"); ap.innerHTML = v;
+  try{ ap.className=(S.view==="home"||S.view==="progress")?"wide":""; }catch(e){}
+}
+const say = m => { S.toast=m; render(); };
+
+/* ---------- data ---------- */
+async function load(user){
+  S.user=user;
+  try{
+    const snap = await getDoc(doc(db,"users",user.uid));
+    if(snap.exists() && snap.data().onboarded){ S.profile=snap.data(); S.view="home"; }
+    else { S.wiz=newWiz(); S.view="wizard"; }
+  }catch(e){
+    S.errMsg = e && e.code==="permission-denied" ? "مفيش صلاحية لقراءة بياناتك. راجعي Rules في Firestore." : "تعذّر تحميل بياناتك. تأكدي من النت.";
+    S.view="error";
+  }
+  S.toast=""; render();
+}
+const save = async patch => {
+  Object.assign(S.profile, patch, {updatedAt:Date.now()});
+  await setDoc(doc(db,"users",S.user.uid), S.profile);
+};
+
+/* ---------- actions ---------- */
+function wizValid(){
+  const w=S.wiz;
+  if(w.step===1){ if(!w.name.trim()) return "اكتبي اسمك."; const a=+w.age; if(!a) return "اكتبي سنّك."; if(a<16) return "المنصة حاليًا لسن 16 سنة فأكتر."; }
+  if(w.step===2&&!w.status) return "اختاري حالتك.";
+  if(w.step===3&&!w.level) return "اختاري مستواك.";
+  if(w.step===4&&!w.goal) return "اختاري هدفك.";
+  if(w.step===5&&!w.problems.length) return "اختاري عقبة واحدة على الأقل.";
+  if(w.step===6&&!w.mode) return "اختاري طريقة التعلّم.";
+  if(w.step===7){ if(!w.time) return "اختاري إجابة."; if(w.time==="no"){ if(!w.minutes) return "اختاري الوقت اللي تقدري عليه."; if(!w.noTimeReason.trim()) return "اكتبي السبب."; } }
+  if(w.step===8&&!w.teacher) return "اختاري أسلوب المدرّس.";
+  return "";
+}
+async function finish(){
+  const w=S.wiz;
+  if(!w.consent) return say("لازم توافق عشان نكمّل.");
+  const minutes = w.time==="yes" ? 90 : +w.minutes;
+  const t = today();
+  S.profile = {name:w.name.trim(),age:+w.age,status:w.status,field:w.field,level:w.level,goal:w.goal,goalText:(GOALS[w.goal]||{}).t||"",
+    problems:w.problems,mode:w.mode,minutes,noTimeReason:w.time==="no"?w.noTimeReason:"",teacher:w.teacher,teacherCustom:w.teacherCustom,
+    hobbies:w.hobbies,theme:"custom",color:w.color,dark:!!w.dark,onboarded:true,stepsDone:1,activeDays:[t],vocabSeen:[],today:{date:t,done:[],counted:false},createdAt:Date.now()};
+  try{ await save({}); S.toast=""; S.view="home"; }
+  catch(e){ S.toast="تعذّر الحفظ. جرّبي تاني."; }
+  render();
+}
+function startVocab(){
+  const p=S.profile, seen=p.vocabSeen||[];
+  let pool=[];
+  if(p.cefrNum&&LVP[LV[Math.min(5,p.cefrNum)]])pool=LVP[LV[Math.min(5,p.cefrNum)]].filter(x=>!seen.includes(x.w));
+  if(!pool.length) pool=(PACKS[p.status]||PACKS.general).filter(x=>!seen.includes(x.w));
+  if(!pool.length) pool=PACKS.general.filter(x=>!seen.includes(x.w));
+  S.vocab={words:pool.slice(0,5),i:0,flip:false}; S.view="vocab"; render();
+}
+async function vfinish(){
+  const p=S.profile, t=today(), v=S.vocab;
+  const td = p.today&&p.today.date===t ? p.today : {date:t,done:[],counted:false};
+  if(!td.done.includes("vocab")) td.done.push("vocab");
+  let steps=p.stepsDone;
+  if(!td.counted){ td.counted=true; steps++; }
+  const days=(p.activeDays||[]).slice(); if(!days.includes(t)) days.push(t);
+  const seen=[...new Set([...(p.vocabSeen||[]),...v.words.map(x=>x.w)])];
+  try{ await save({today:td,stepsDone:steps,activeDays:days,vocabSeen:seen}); }catch(e){ S.toast="تعذّر الحفظ."; }
+  S.view="home"; render();
+}
+const A = {
+  toggleAuth(){ S.mode=S.mode==="login"?"signup":"login"; S.authErr=""; render(); },
+  next(){ const m=wizValid(); if(m) return say(m); S.toast=""; S.wiz.step++; render(); },
+  back(){ S.toast=""; S.wiz.step--; render(); },
+  finish, startVocab, startSoon(){ say("القسم ده قريبًا."); },
+  flip(){ const v=S.vocab; v.flip=!v.flip; try{ const c=document.querySelector(".fcard"),n=document.getElementById("vnav"); if(c&&n&&c.classList&&n.classList){ c.classList.toggle("flipped",v.flip); n.classList.toggle("hid",!v.flip); return; } }catch(e){} render(); },
+  vnext(){ S.vocab.i++; S.vocab.flip=false; render(); },
+  vfinish,
+  speak(){ try{ const u=new SpeechSynthesisUtterance(S.vocab.words[S.vocab.i].w); u.lang="en-US"; speechSynthesis.speak(u); }catch(e){} },
+  home(){ S.toast=""; S.view="home"; render(); },
+  openSettings(){ const p=S.profile,pc=profColor(p); S.set={minutes:p.minutes,teacher:p.teacher,color:pc[0],dark:pc[1]}; S.view="settings"; window.scrollTo&&window.scrollTo(0,0); render(); },
+  progress(){ S.toast=""; S.view="progress"; window.scrollTo&&window.scrollTo(0,0); render(); },
+  setColor(d){ const t=d.scope==="wiz"?S.wiz:S.set; t.color=d.val; render(); },
+  setMode(d){ const t=d.scope==="wiz"?S.wiz:S.set; t.dark=d.val==="1"; render(); },
+  async saveSettings(){ const s=S.set; try{ await save({minutes:+s.minutes,teacher:s.teacher,theme:"custom",color:s.color,dark:!!s.dark}); }catch(e){ S.toast="تعذّر الحفظ."; } S.view="home"; render(); },
+  logout(){ signOut(auth).catch(()=>{}); },
+  retry(){ S.view="loading"; render(); load(S.user); },
+  pick(d){
+    const tgt = d.scope==="wiz"?S.wiz:S.set;
+    if(d.multi){ const a=tgt[d.key], i=a.indexOf(d.val);
+      if(i>=0) a.splice(i,1); else if(a.length>=3) return say("لحد 3 اختيارات بس."); else a.push(d.val); }
+    else tgt[d.key]=d.val;
+    S.toast=""; render();
+  }
+};
+
+/* ---------- level vocabulary + grammar lessons ---------- */
+const W2=(w,m,e,ea)=>({w,m,e,ea});
+const LVP={
+  A1:[W2("apple","تفاحة","I eat an apple every day.","باكل تفاحة كل يوم."),W2("water","ماء","I drink water.","بشرب ماء."),W2("house","بيت","My house is big.","بيتي كبير."),W2("door","باب","Please open the door.","لو سمحتي افتحي الباب."),W2("window","شباك","The window is open.","الشباك مفتوح."),W2("bread","عيش","We eat bread for breakfast.","بناكل عيش في الفطار."),W2("sister","أخت","My sister is ten.","أختي عندها عشر سنين."),W2("morning","صباح","Good morning!","صباح الخير!")],
+  A2:[W2("borrow","يستلف","Can I borrow your pen?","ينفع أستلف قلمك؟"),W2("invite","يعزم","I invited my friends to dinner.","عزمت صحابي على العشا."),W2("ticket","تذكرة","I bought a train ticket.","اشتريت تذكرة قطر."),W2("crowded","زحمة","The bus was crowded.","الأتوبيس كان زحمة."),W2("delicious","لذيذ","The soup is delicious.","الشوربة لذيذة."),W2("dangerous","خطر","This road is dangerous.","الطريق ده خطر."),W2("neighbour","جار","My neighbour is very kind.","جاري طيب جدًا."),W2("prepare","يحضّر","I prepare dinner at six.","بحضّر العشا الساعة ٦.")],
+  B1:[W2("improve","يحسّن","I want to improve my English.","عايزة أحسّن إنجليزيتي."),W2("experience","خبرة","She has a lot of experience.","عندها خبرة كبيرة."),W2("suggest","يقترح","I suggest we leave early.","أقترح نمشي بدري."),W2("convenient","مناسب ومريح","The location is very convenient.","الموقع مناسب جدًا."),W2("environment","البيئة","We must protect the environment.","لازم نحمي البيئة."),W2("opportunity","فرصة","This job is a great opportunity.","الشغل ده فرصة كبيرة."),W2("manage","ينجح في","She managed to finish on time.","قدرت تخلّص في الميعاد."),W2("whether","إذا كان","I don't know whether he will come.","مش عارفة هييجي ولا لأ.")],
+  B2:[W2("achieve","يحقق","He worked hard to achieve his goals.","اشتغل بجد عشان يحقق أهدافه."),W2("reliable","يُعتمد عليه","She is a reliable colleague.","هي زميلة تقدري تعتمدي عليها."),W2("consequence","نتيجة","Every action has a consequence.","كل فعل ليه نتيجة."),W2("concerned","قلقان","I'm concerned about the deadline.","قلقانة من موعد التسليم."),W2("essential","أساسي","Sleep is essential for health.","النوم أساسي للصحة."),W2("tend to","يميل إلى","People tend to forget names.","الناس بتنسى الأسامي غالبًا."),W2("obvious","واضح","The answer is obvious.","الإجابة واضحة."),W2("requirement","شرط","A degree is a requirement for this job.","الشهادة شرط للوظيفة دي.")],
+  C1:[W2("reluctant","متردد","He was reluctant to speak.","كان متردد يتكلم."),W2("undermine","يُضعف","Constant criticism can undermine confidence.","النقد المستمر ممكن يضعف الثقة."),W2("thorough","دقيق وشامل","She did a thorough review.","عملت مراجعة دقيقة وشاملة."),W2("inevitable","حتمي","Change is inevitable.","التغيير حتمي."),W2("subtle","دقيق وخفي","There is a subtle difference.","فيه فرق دقيق."),W2("mitigate","يخفف","We must mitigate the risks.","لازم نخفف المخاطر."),W2("profound","عميق","It had a profound impact.","كان له تأثير عميق."),W2("coherent","مترابط","He gave a coherent explanation.","شرح شرح مترابط.")]
+};
+const GQ=(q,o,a)=>({q,o,a});
+const GRAMMAR=[
+  {id:"to-be",lvl:1,t:"to be (am / is / are)",exp:"بنستخدم am مع I، وis مع he/she/it، وare مع you/we/they.",ex:["I am a student.","She is happy.","They are friends."],qs:[GQ("They ___ students.",["are","is","am"],0),GQ("He ___ my brother.",["is","are","am"],0),GQ("I ___ happy.",["am","is","are"],0)]},
+  {id:"present-simple",lvl:1,t:"Present simple",exp:"للعادات والحقائق. مع he/she/it بنضيف s أو es للفعل. وفي السؤال والنفي بنستخدم do/does.",ex:["I drink tea.","She speaks English.","Does he play football?"],qs:[GQ("She ___ English.",["speaks","speak","speaking"],0),GQ("___ he play football?",["Does","Do","Is"],0),GQ("I ___ not like tea.",["do","does","am"],0)]},
+  {id:"past-simple",lvl:2,t:"Past simple",exp:"للحاجات اللي خلصت في الماضي. الأفعال المنتظمة بنضيف ed، والشاذة ليها شكل خاص (go → went). في السؤال والنفي بنستخدم did والفعل بيرجع للأصل.",ex:["I watched a film.","She went to school.","Did you do your homework?"],qs:[GQ("I ___ a movie last night.",["watched","watch","watching"],0),GQ("She ___ to school yesterday.",["went","go","goes"],0),GQ("Did you ___ the homework?",["do","did","done"],0)]},
+  {id:"comparatives",lvl:2,t:"Comparatives",exp:"للمقارنة بين اتنين. الكلمة القصيرة نضيف er (taller). والطويلة نحط more قبلها (more difficult).",ex:["He is taller than me.","English is more difficult than Arabic for me."],qs:[GQ("This bag is ___ than that one.",["cheaper","more cheap","cheapest"],0),GQ("Cairo is ___ than Tanta.",["bigger","more big","biggest"],0),GQ("Math is ___ than English for me.",["more difficult","difficulter","most difficult"],0)]},
+  {id:"present-perfect",lvl:3,t:"Present perfect",exp:"have/has + التصريف الثالث للفعل. بنستخدمه لتجربة في حياتك أو حاجة بدأت في الماضي ولسه مستمرة للنهارده.",ex:["I have never eaten sushi.","She has lived here for five years."],qs:[GQ("I have never ___ sushi.",["eaten","ate","eat"],0),GQ("She ___ lived here for five years.",["has","have","is"],0),GQ("We ___ just finished.",["have","has","did"],0)]},
+  {id:"first-conditional",lvl:3,t:"First conditional",exp:"لحاجة ممكن تحصل في المستقبل. If + present simple، وبعدها will + الفعل.",ex:["If you study, you will pass.","If it rains, we will stay home."],qs:[GQ("If you study, you ___ pass.",["will","would","did"],0),GQ("If it ___ tomorrow, we'll stay home.",["rains","will rain","rained"],0),GQ("We will go out if the weather ___ nice.",["is","will be","was"],0)]},
+  {id:"passive",lvl:4,t:"Passive voice",exp:"لما الفاعل مش مهم أو معروف. be + التصريف الثالث للفعل: is spoken, was broken, will be finished.",ex:["English is spoken all over the world.","The window was broken yesterday."],qs:[GQ("English ___ all over the world.",["is spoken","speaks","is speaking"],0),GQ("The window ___ yesterday.",["was broken","broke","is broken"],0),GQ("The report ___ by Friday.",["will be finished","will finish","finished"],0)]},
+  {id:"second-third-conditional",lvl:4,t:"Second & third conditional",exp:"Second: لحاجة خيالية في الحاضر (If I were rich, I would travel). Third: لحاجة كانت ممكن تحصل في الماضي (If she had studied, she would have passed).",ex:["If I were rich, I would travel.","If she had studied, she would have passed."],qs:[GQ("If I ___ rich, I would travel.",["were","am","will be"],0),GQ("If she had studied, she ___ the exam.",["would have passed","would pass","will pass"],0),GQ("What would you do if you ___ lost?",["got","get","will get"],0)]}
+];
+const lvlNum=p=>Math.max(1,p.cefrNum||({beginner:1,elementary:2,intermediate:3,advanced:4}[p.level]||1));
+function pickLesson(p){
+  const c=lvlNum(p),seen=p.grammarSeen||[];
+  const un=GRAMMAR.filter(l=>!seen.includes(l.id));
+  const byLvl=(a,b)=>b.lvl-a.lvl;
+  let pool=un.filter(l=>l.lvl===c||l.lvl===c-1).sort(byLvl);
+  if(!pool.length)pool=un.filter(l=>l.lvl<=c).sort(byLvl);
+  if(!pool.length)pool=GRAMMAR.filter(l=>l.lvl<=c&&l.lvl>=c-1);
+  if(!pool.length)pool=GRAMMAR;
+  return pool[0];
+}
+function speakEn(text){
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="en-US";u.rate=0.85;speechSynthesis.speak(u);return true;}
+  catch(e){return false;}
+}
+const plCard=p=>{
+  const pl=p.placement;
+  if(pl)return `<div class="card lvlcard"><h3 class="ct">${icon("target")}مستواك التقديري: <span dir="ltr">${LV[pl.overall]}</span></h3><small>${LVN[LV[pl.overall]]}</small>
+    <button class="alt" data-action="ptShow">شوفي نتيجتك</button><button class="alt" data-action="ptStart">إعادة الاختبار</button></div>`;
+  return `<div class="card lvlcard"><h3 class="ct">${icon("target")}اختبار تحديد المستوى</h3><p>Grammar وVocabulary وReading وListening وWriting. حوالي 35–40 دقيقة، والنتيجة بتظبط خطتك.</p>
+    <button data-action="ptStart">ابدئي الاختبار</button></div>`;
+};
+
+
+/* ---------- visual identity: mascot + goal scenes ---------- */
+const SKIN="#f6c9a2",SKIN2="#eebd94",INK="#2b2540";
+function mascot(style){
+  const st=["firm","fun"].includes(style)?style:"balanced";
+  const bodyCol={firm:"#2d3a63",fun:"var(--pri)",balanced:"#3fa796"}[st];
+  const armL=`<path d="M46 126 C32 138 30 154 35 165" stroke="${bodyCol}" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="35" cy="167" r="7" fill="${SKIN}"/>`;
+  const armR=st==="fun"
+    ?`<g class="arm-wave"><path d="M114 126 C130 120 139 106 137 93" stroke="${bodyCol}" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="137" cy="88" r="7.5" fill="${SKIN}"/></g>`
+    :`<path d="M114 126 C128 138 130 154 125 165" stroke="${bodyCol}" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="125" cy="167" r="7" fill="${SKIN}"/>`;
+  const body={
+    firm:`<path d="M42 184 C40 130 54 112 80 112 C106 112 120 130 118 184 Z" fill="#2d3a63"/>
+      <path d="M69 112 L91 112 L80 144 Z" fill="#fff"/>
+      <path d="M80 122 L75 133 L80 162 L85 133 Z" fill="var(--pri)"/>
+      <path d="M57 120 L72 146 L58 158 Z M103 120 L88 146 L102 158 Z" fill="#3d4e88"/>
+      <rect x="94" y="132" width="10" height="4" rx="1" fill="#fff" transform="rotate(-8 99 134)"/>`,
+    fun:`<path d="M42 184 C38 130 54 112 80 112 C106 112 122 130 118 184 Z" fill="var(--pri)"/>
+      <path d="M62 115 Q80 130 98 115" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/>
+      <path d="M74 126 V142 M86 126 V142" stroke="#fff" stroke-opacity=".8" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="62" y="152" width="36" height="20" rx="8" fill="#000" opacity=".13"/>`,
+    balanced:`<path d="M42 184 C40 130 54 112 80 112 C106 112 120 130 118 184 Z" fill="#3fa796"/>
+      <path d="M68 112 L92 112 L80 152 Z" fill="#fff"/>
+      <path d="M80 126 V184" stroke="#2d7f72" stroke-width="2"/><circle cx="76" cy="146" r="2" fill="#2d7f72"/><circle cx="76" cy="162" r="2" fill="#2d7f72"/>`
+  }[st];
+  const head=`<ellipse cx="80" cy="186" rx="46" ry="5" fill="#000" opacity=".08"/>
+    ${body}${armL}${armR}
+    <circle cx="41" cy="78" r="7" fill="${SKIN2}"/><circle cx="119" cy="78" r="7" fill="${SKIN2}"/>
+    <circle cx="80" cy="74" r="40" fill="${SKIN}"/>
+    <circle cx="57" cy="88" r="5.5" fill="#ff8f9d" opacity=".5"/><circle cx="103" cy="88" r="5.5" fill="#ff8f9d" opacity=".5"/>`;
+  const eyes=`<g class="eyes"><ellipse cx="66" cy="76" rx="5" ry="6.5" fill="${INK}"/><ellipse cx="94" cy="76" rx="5" ry="6.5" fill="${INK}"/><circle cx="67.8" cy="73.5" r="1.9" fill="#fff"/><circle cx="95.8" cy="73.5" r="1.9" fill="#fff"/></g>`;
+  const face={
+    firm:`${eyes}<path d="M58 65 L74 63.5 M102 65 L86 63.5" stroke="${INK}" stroke-width="3" stroke-linecap="round"/>
+      <path d="M71 92 Q80 98 89 92" stroke="#7a3b2e" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M40 68 C38 36 60 26 82 28 C106 28 122 40 120 68 C114 54 98 46 78 48 C62 50 48 56 40 68 Z" fill="#33241c"/>
+      <path d="M40 68 C46 52 62 44 82 44 C70 36 52 40 44 56Z" fill="#4a362b"/>`,
+    fun:`${eyes}<path d="M58 63 Q66 56 74 62 M86 62 Q94 56 102 63" stroke="${INK}" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M66 89 Q80 110 94 89 Z" fill="#7a3b2e" stroke="#7a3b2e" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M69 90 H91 V94 H69Z" fill="#fff"/><ellipse cx="80" cy="102" rx="7" ry="4" fill="#ff8a8a"/>
+      <path d="M42 62 C42 34 62 24 80 24 C98 24 118 34 118 62 Z" fill="var(--pri)"/>
+      <path d="M36 62 Q80 54 124 62 Q124 70 116 69 Q80 62 44 69 Q36 70 36 62 Z" fill="#000" opacity=".22"/>
+      <circle cx="80" cy="22" r="4" fill="#fff" opacity=".8"/>
+      <polygon points="24,38 27,46 35,46 29,51 31,59 24,54 17,59 19,51 13,46 21,46" fill="#ffd166"/>
+      <polygon points="136,36 138,42 144,42 139,46 141,52 136,48 131,52 133,46 128,42 134,42" fill="#ffd166"/>`,
+    balanced:`${eyes}<path d="M58 62 Q66 58 74 62 M86 62 Q94 58 102 62" stroke="${INK}" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+      <path d="M70 90 Q80 98 90 90" stroke="#7a3b2e" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M38 80 C32 40 56 26 80 26 C104 26 128 40 122 80 C120 58 104 46 80 46 C56 46 40 58 38 80 Z" fill="#4a2f22"/>
+      <g fill="rgba(255,255,255,.28)" stroke="#3a2a22" stroke-width="2.6"><circle cx="66" cy="76" r="12.5"/><circle cx="94" cy="76" r="12.5"/></g><path d="M78.5 75 H81.5" stroke="#3a2a22" stroke-width="2.6"/>
+      <g transform="rotate(-10 108 158)"><rect x="95" y="147" width="26" height="21" rx="2.5" fill="#ffd166"/><rect x="95" y="147" width="6" height="21" rx="2.5" fill="#f4a261"/><path d="M104 154 H116 M104 159 H116" stroke="#b7791f" stroke-width="1.6"/></g>`
+  }[st];
+  return `<svg class="mascot" viewBox="0 0 160 190" role="img" aria-label="Your study buddy">${head}${face}</svg>`;
+}
+const WELCOME={
+  firm:["Welcome to Step by Step.","Let's get to work."],
+  fun:["Welcome to Step by Step! 🎉","Ready to play with English?"],
+  balanced:["Welcome to Step by Step.","One step at a time."]
+};
+const WIZ_LINES=[
+  ["Welcome to Step by Step!","أهلًا بيكي في Step by Step!"],["Tell me a little about you.","احكيلي عنك شوية."],["What's your level right now?","مستواك دلوقتي إيه؟"],
+  ["What's your big goal?","إيه هدفك الكبير؟"],["What makes English hard?","إيه اللي بيصعّب عليكي؟"],["How do you like to learn?","بتحبي تتعلمي إزاي؟"],
+  ["How much time can you spare?","وقتك قد إيه؟"],["Pick my style!","اختاري أسلوبي!"],["Almost there!","قربنا! اختاري لونك."],["Last step!","آخر خطوة!"]
+];
+const styleOf=t=>t==="firm"?"firm":t==="fun"?"fun":"balanced";
+const hero=(style,l1,l2,ar)=>`<div class="hero" dir="ltr"><div class="mwrap">${mascot(style)}</div><div class="bubble"><b>${esc(l1)}</b>${l2?`<span>${esc(l2)}</span>`:""}${ar?`<em dir="rtl">${esc(ar)}</em>`:""}</div></div>`;
+
+const STAR="0,72 6,88 24,88 10,98 15,115 0,105 -15,115 -10,98 -24,88 -6,88";
+const winGrid=(x,y,c,r,dx,dy,w,h,f="#ffe66d")=>{let s=`<g fill="${f}">`;for(let i=0;i<c;i++)for(let j=0;j<r;j++)s+=`<rect x="${x+i*dx}" y="${y+j*dy}" width="${w}" height="${h}"/>`;return s+"</g>";};
+const LAPTOP=`<rect x="-16" y="92" width="32" height="20" rx="2" fill="#2b2540"/><rect x="-13" y="95" width="26" height="14" fill="#8ecae6"/><path d="M-20 112 H20 L16 118 H-16Z" fill="#9aa5c8"/>`;
+const SCENES={
+  travel:[
+    `<rect x="-14" y="92" width="28" height="26" rx="4" fill="#ef476f"/><rect x="-6" y="85" width="12" height="9" rx="2" fill="none" stroke="#7a2640" stroke-width="3"/><rect x="-14" y="102" width="28" height="3" fill="#7a2640" opacity=".45"/>`,
+    `<g transform="translate(0 46) rotate(-12)"><path d="M-20 0 L16 -5 L24 0 L16 5 Z" fill="#fff" stroke="#9aa5c8" stroke-width="1.5"/><path d="M-4 0 L-15 -15 L-9 -15 L7 -2Z M-4 0 L-15 15 L-9 15 L7 2Z" fill="#dfe6ff" stroke="#9aa5c8" stroke-width="1.2"/></g><path d="M-30 58 H-20 M-26 64 H-12" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`,
+    `<rect x="-17" y="66" width="34" height="52" fill="#8d99ae"/><rect x="-17" y="60" width="34" height="7" fill="#ef476f"/>${winGrid(-12,74,3,4,9,10,5,6)}<rect x="-4" y="108" width="8" height="10" fill="#4a3a30"/>`,
+    `<path d="M0 118 Q5 92 0 70" stroke="#a0673c" stroke-width="5" fill="none" stroke-linecap="round"/><g fill="#2a9d8f"><path d="M0 70 Q-20 60 -26 72 Q-10 66 0 70Z"/><path d="M0 70 Q20 60 26 72 Q10 66 0 70Z"/><path d="M0 70 Q-14 52 -24 56 Q-8 56 0 70Z"/><path d="M0 70 Q14 52 24 56 Q8 56 0 70Z"/></g><circle cx="16" cy="44" r="9" fill="#ffb703"/>`,
+    `<path d="M0 118 L-11 94 A12 12 0 1 1 11 94 Z" fill="#ef476f"/><circle cx="0" cy="84" r="4.5" fill="#fff"/><ellipse cx="0" cy="118" rx="12" ry="3" fill="#000" opacity=".12"/>`,
+    `<path d="M-22 118 L0 66 L22 118Z" fill="#f4a261"/><path d="M0 66 L22 118 L8 118Z" fill="#e76f51"/><path d="M12 118 L24 92 L36 118Z" fill="#f4a261"/><path d="M24 92 L36 118 L28 118Z" fill="#e76f51"/><circle cx="-24" cy="48" r="8" fill="#ffd166"/>`
+  ],
+  study:[
+    `<rect x="-16" y="106" width="32" height="12" rx="2" fill="#4361ee"/><rect x="-13" y="95" width="28" height="11" rx="2" fill="#ef476f"/><rect x="-15" y="84" width="30" height="11" rx="2" fill="#06d6a0"/>`,
+    `<rect x="-18" y="100" width="36" height="5" rx="1" fill="#8d6e63"/><rect x="-15" y="105" width="4" height="13" fill="#8d6e63"/><rect x="11" y="105" width="4" height="13" fill="#8d6e63"/><path d="M-8 100 L-4 84 L8 78" stroke="#666" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M4 74 L17 80 L11 87 Z" fill="#ffd166"/>`,
+    `<rect x="-20" y="84" width="40" height="34" fill="#e9c46a"/><path d="M-24 84 L0 62 L24 84Z" fill="#e76f51"/><rect x="-5" y="100" width="10" height="18" fill="#7a4b2a"/><rect x="-16" y="92" width="8" height="8" fill="#fff"/><rect x="8" y="92" width="8" height="8" fill="#fff"/><path d="M0 62 V50 L10 54 L0 58" fill="#ef476f" stroke="#7a4b2a" stroke-width="1.5"/>`,
+    `<path d="M-22 94 L0 82 L22 94 L0 106Z" fill="#2b2540"/><path d="M-11 100 V110 Q0 117 11 110 V100 L0 106Z" fill="#3d3566"/><path d="M19 95 V110" stroke="#ffb703" stroke-width="2.5"/><circle cx="19" cy="112" r="3" fill="#ffb703"/>`,
+    `<polygon points="${STAR}" fill="#ffb703" transform="translate(0 4) scale(.9)"/>`,
+    `<path d="M-13 76 H13 V94 A13 13 0 0 1 -13 94 Z" fill="#ffb703"/><rect x="-3" y="106" width="6" height="7" fill="#d68c00"/><rect x="-13" y="112" width="26" height="6" rx="2" fill="#d68c00"/><path d="M-13 81 H-21 Q-21 94 -11 97 M13 81 H21 Q21 94 11 97" fill="none" stroke="#ffb703" stroke-width="3"/>`
+  ],
+  job:[
+    LAPTOP,
+    `<rect x="-14" y="80" width="28" height="38" fill="#4361ee"/>${winGrid(-9,86,2,2,12,12,6,6)}<rect x="-4" y="108" width="8" height="10" fill="#1d2d6b"/>`,
+    `<rect x="-14" y="56" width="28" height="62" fill="#3a86ff"/>${winGrid(-9,62,2,4,12,12,6,6)}<rect x="-4" y="108" width="8" height="10" fill="#1d2d6b"/>`,
+    `<rect x="-16" y="94" width="32" height="22" rx="3" fill="#8d5524"/><path d="M-6 94 V87 H6 V94" fill="none" stroke="#5c3a17" stroke-width="3"/><rect x="-16" y="102" width="32" height="3" fill="#5c3a17" opacity=".6"/><rect x="-3" y="100" width="6" height="7" rx="1" fill="#ffd166"/>`,
+    `<rect x="-18" y="100" width="9" height="18" fill="#06d6a0"/><rect x="-5" y="88" width="9" height="30" fill="#06d6a0"/><rect x="8" y="72" width="9" height="46" fill="#06d6a0"/><path d="M-20 92 L-4 80 L6 84 L20 62" stroke="#ef476f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+    `<rect x="-12" y="40" width="24" height="78" fill="#264653"/>${winGrid(-7,46,2,6,10,11,5,6)}<path d="M0 40 V24" stroke="#555" stroke-width="2"/><path d="M0 24 L15 29 L0 34Z" fill="#ef476f"/>`
+  ],
+  talk:[
+    `<rect x="-18" y="84" width="36" height="24" rx="10" fill="#fff" stroke="#8b6fe8" stroke-width="3"/><path d="M-6 108 L-12 119 L3 108Z" fill="#fff" stroke="#8b6fe8" stroke-width="3" stroke-linejoin="round"/><circle cx="-8" cy="96" r="2.6" fill="#8b6fe8"/><circle cx="0" cy="96" r="2.6" fill="#8b6fe8"/><circle cx="8" cy="96" r="2.6" fill="#8b6fe8"/>`,
+    `<path d="M-14 94 H12 V108 Q12 118 -1 118 Q-14 118 -14 108Z" fill="#fff" stroke="#9c6644" stroke-width="3"/><path d="M12 98 Q22 98 22 105 Q22 112 12 110" fill="none" stroke="#9c6644" stroke-width="3"/><path d="M-6 88 Q-2 82 -6 76 M2 88 Q6 82 2 76" stroke="#b8b8c8" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+    `<circle cx="-8" cy="84" r="7" fill="#f4c7a1"/><path d="M-18 118 Q-18 94 -8 94 Q2 94 2 118Z" fill="#ef476f"/><circle cx="10" cy="88" r="6" fill="#e9b18a"/><path d="M2 118 Q2 98 10 98 Q18 98 18 118Z" fill="#4361ee"/>`,
+    `<rect x="-6" y="78" width="12" height="22" rx="6" fill="#2b2540"/><path d="M-12 92 Q-12 108 0 108 Q12 108 12 92" fill="none" stroke="#2b2540" stroke-width="3"/><path d="M0 108 V118 M-8 118 H8" stroke="#2b2540" stroke-width="3" stroke-linecap="round"/>`,
+    `<circle cx="-12" cy="92" r="6" fill="#f4c7a1"/><circle cx="0" cy="88" r="7" fill="#e9b18a"/><circle cx="12" cy="92" r="6" fill="#d9a07a"/><path d="M-20 118 Q-20 98 -12 98 Q-4 98 -4 118Z" fill="#ef476f"/><path d="M-8 118 Q-8 95 0 95 Q8 95 8 118Z" fill="#4361ee"/><path d="M4 118 Q4 98 12 98 Q20 98 20 118Z" fill="#06d6a0"/>`,
+    `<path d="M-6 30 L-26 118 H26 L6 30Z" fill="#ffe66d" opacity=".4"/><rect x="-22" y="108" width="44" height="10" rx="2" fill="#8b6fe8"/><circle cx="0" cy="92" r="6" fill="#f4c7a1"/><path d="M-9 108 Q-9 98 0 98 Q9 98 9 108Z" fill="#ef476f"/>`
+  ],
+  media:[
+    `<rect x="-18" y="86" width="36" height="24" rx="3" fill="#2b2540"/><rect x="-15" y="89" width="30" height="18" fill="#a2d2ff"/><path d="M-7 110 L-11 118 M7 110 L11 118" stroke="#2b2540" stroke-width="3" stroke-linecap="round"/>`,
+    `<path d="M-14 106 V96 A14 14 0 0 1 14 96 V106" fill="none" stroke="#2b2540" stroke-width="4"/><rect x="-18" y="102" width="9" height="14" rx="4" fill="#ef476f"/><rect x="9" y="102" width="9" height="14" rx="4" fill="#ef476f"/>`,
+    `<path d="M-12 98 L-9 118 H9 L12 98Z" fill="#ef476f"/><path d="M-4 98 L-3 118 M4 98 L3 118" stroke="#fff" stroke-width="2"/><g fill="#fff3b0" stroke="#e9c46a" stroke-width="1.5"><circle cx="-8" cy="92" r="6"/><circle cx="0" cy="88" r="7"/><circle cx="8" cy="92" r="6"/></g>`,
+    `<rect x="-16" y="98" width="32" height="20" fill="#2b2540"/><path d="M-16 98 L16 88 L16 95 L-16 105Z" fill="#fff"/><path d="M-8 100 L-3 92 M2 97 L7 89" stroke="#2b2540" stroke-width="3"/>`,
+    `<circle cx="-6" cy="110" r="6" fill="#8b6fe8"/><circle cx="10" cy="106" r="6" fill="#8b6fe8"/><path d="M0 110 V80 L16 76 V106" fill="none" stroke="#8b6fe8" stroke-width="3"/>`,
+    `<rect x="-20" y="112" width="40" height="6" fill="#d62839"/><polygon points="${STAR}" fill="#ffb703" transform="translate(0 -6) scale(.95)"/>`
+  ],
+  online:[
+    LAPTOP,
+    `<rect x="-9" y="80" width="18" height="36" rx="4" fill="#2b2540"/><rect x="-6" y="85" width="12" height="24" fill="#a2d2ff"/><circle cx="0" cy="112" r="1.6" fill="#fff"/>`,
+    `<circle cx="0" cy="96" r="20" fill="#4cc9f0"/><path d="M-11 86 Q0 79 9 88 Q2 96 -6 94Z M4 101 Q15 98 17 106 Q8 113 2 108Z" fill="#52b788"/>`,
+    `<rect x="-18" y="80" width="26" height="18" rx="8" fill="#fff" stroke="#8b6fe8" stroke-width="3"/><rect x="-6" y="98" width="26" height="16" rx="8" fill="#8b6fe8"/><circle cx="1" cy="106" r="2" fill="#fff"/><circle cx="7" cy="106" r="2" fill="#fff"/><circle cx="13" cy="106" r="2" fill="#fff"/>`,
+    `<rect x="-18" y="94" width="36" height="18" rx="9" fill="#7209b7"/><path d="M-10 98 V108 M-15 103 H-5" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="8" cy="100" r="2.5" fill="#fff"/><circle cx="13" cy="106" r="2.5" fill="#fff"/>`,
+    `<g stroke="#8b6fe8" stroke-width="2.5"><path d="M0 90 L-16 106 M0 90 L16 106 M0 90 L0 72"/></g><circle cx="0" cy="90" r="7" fill="#8b6fe8"/><circle cx="-16" cy="106" r="5" fill="#ef476f"/><circle cx="16" cy="106" r="5" fill="#06d6a0"/><circle cx="0" cy="72" r="5" fill="#ffb703"/>`
+  ]
+};
+function sceneSVG(goal,steps){
+  const pcs=SCENES[goal]||SCENES.talk;
+  return `<svg class="sceneSvg" viewBox="0 0 300 150" role="img" aria-label="Your goal scene"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--pri2)"/><stop offset="1" style="stop-color:var(--card)"/></linearGradient></defs>
+  <rect width="300" height="150" fill="url(#sky)"/>
+  <g class="cloud" fill="#fff" opacity=".75"><ellipse cx="60" cy="26" rx="16" ry="6"/><ellipse cx="72" cy="22" rx="11" ry="6"/></g>
+  <g class="cloud c2" fill="#fff" opacity=".6"><ellipse cx="230" cy="34" rx="14" ry="5"/><ellipse cx="240" cy="30" rx="9" ry="5"/></g>
+  <path d="M0 118 Q75 108 150 116 T300 114 V150 H0Z" fill="var(--pri2)"/><path d="M0 126 Q90 120 170 126 T300 124 V150 H0Z" fill="var(--pri)" opacity=".28"/>
+  ${pcs.map((s,i)=>`<g transform="translate(${25+i*50} 0)"><g class="piece ${i<steps?"on":"off"}${i===steps-1?" new":""}">${s}</g></g>`).join("")}</svg>`;
+}
+const TASK_IC={vocab:"📚",grammar:"✍️",read:"📖",listen:"🎧",speak:"🗣️",day:"🌤️"};
+function sceneCard(p,g){
+  const n=Math.min(6,p.stepsDone||0);
+  return `<div class="card sceneCard"><div class="sceneHead"><h3>${esc(g.t)}</h3><span class="chip" dir="ltr">${n} / 6</span></div>${sceneSVG(p.goal,n)}
+    <div class="bar"><i style="width:${Math.round(n/6*100)}%"></i></div>
+    <small>${n>=6?"اللوحة اكتملت! 🎉 كل خطوة بتوصّلك أقرب لهدفك.":"كل خطوة بتخلّص بتضيف حاجة جديدة للوحة. إنجازك محفوظ ومابيتمسحش."}</small></div>`;
+}
+
+/* ---------- Read: original graded stories ---------- */
+const RS=(id,lvl,t,text,gl,qs)=>({id,lvl,t,text,gl,qs});
+const READ=[
+RS("r1",1,"Omar's Morning",["Omar gets up at six. He drinks tea and eats bread. Then he walks to the bus stop.","The bus is late today. Omar waits and reads a book. A girl sits next to him. She says, \"Good morning!\" Omar smiles. \"Good morning,\" he says. Now the morning is nice."],
+ {late:"متأخر","bus stop":"موقف الأتوبيس",waits:"بيستنى",reads:"بيقرا","next to":"جنب",smiles:"بيبتسم"},
+ [["What time does Omar get up?",["At six","At seven","At eight"],0],["Why does Omar wait?",["He is tired","The bus is late","He has no tea"],1],["What does he do at the bus stop?",["He reads a book","He eats bread","He sleeps"],0]]),
+RS("r2",1,"Mona's New Phone",["Mona has a new phone. It is blue and small. She takes a photo of her cat. The cat is white and fat.","Mona sends the photo to her mother. Her mother writes, \"What a lovely cat!\" Mona is happy. She takes ten more photos."],
+ {"takes a photo":"بتصوّر",fat:"تخين",sends:"بتبعت",lovely:"لطيفة وجميلة",happy:"مبسوطة"},
+ [["What colour is the phone?",["Red","Blue","White"],1],["Who gets the photo?",["Her cat","Her mother","Her friend"],1],["How does Mona feel at the end?",["Happy","Angry","Tired"],0]]),
+RS("r3",2,"The Train to Alexandria",["Sara wanted to visit her aunt in Alexandria, so she bought a train ticket on Friday morning. At the station, she saw that her train was one hour late.","She was a little angry, but she decided to wait with a cup of coffee. Next to her, an old man was telling a story about the sea. Sara listened and forgot about the time.","When the train finally came, she was almost sorry to leave."],
+ {ticket:"تذكرة",station:"محطة",decided:"قرّرت",forgot:"نسيت",finally:"أخيرًا",almost:"تقريبًا","sorry to leave":"آسفة إنها تمشي"},
+ [["Why did Sara take the train?",["To visit her aunt","To go to work","To meet a friend"],0],["What was the problem at the station?",["She lost her ticket","The train was late","The station was closed"],1],["What did Sara do while she waited?",["She slept","She listened to a story","She called her aunt"],1],["How did she feel at the end?",["Almost sorry to leave","Very angry","Bored"],0]]),
+RS("r4",2,"The Lost Wallet",["Karim found a wallet on the street. Inside, there was some money and a card with a name and a phone number. He thought for a minute. He needed money for his bus, but the wallet was not his.","He called the number. A woman answered and thanked him again and again. She had lost the wallet an hour before. She offered him a reward, but Karim said no. \"I only did what was right,\" he said."],
+ {wallet:"محفظة",inside:"جوّه",thanked:"شكرت",offered:"عرضت",reward:"مكافأة",right:"الصح"},
+ [["What did Karim find?",["A phone","A wallet","A ticket"],1],["How did he find the owner?",["He called the number on the card","He asked the police","He put up a sign"],0],["Why did he say no to the reward?",["He had enough money","He thought helping was the right thing","He was in a hurry"],1]]),
+RS("r5",3,"The Five-Minute Rule",["Nadia wanted to read more, but she was always too tired after work. One evening she made a simple rule: she would read for just five minutes, and then she could stop.","At first it felt almost silly. But after five minutes she often kept going, because the hardest part was starting. After a month, she had finished two books without feeling any pressure.","\"I didn't change my life,\" she told her friend. \"I only changed the first five minutes.\" Nadia learned that small, easy steps can lead to big results if you repeat them every day."],
+ {rule:"قاعدة",silly:"سخيف / تافه","kept going":"كمّلت",pressure:"ضغط","lead to":"توصّل لـ",results:"نتائج",repeat:"تكرّر"},
+ [["Why did Nadia make the rule?",["She was too tired to read much","She had no books","She disliked reading"],0],["Why did she often keep reading after five minutes?",["Her friend asked her to","Starting was the hardest part","The book was short"],1],["What is the main idea of the story?",["Reading is only for weekends","Small steps repeated daily can bring big results","You must read for an hour a day"],1]]),
+RS("r6",3,"The Café on the Corner",["For twenty years, Hassan's café was full every afternoon. Then a big coffee chain opened across the street, and his customers slowly disappeared.","At first, Hassan complained and hoped things would go back to normal. They didn't. Finally, he asked himself a different question: what can I offer that a big company can't?","He started learning his customers' names, adding homemade desserts, and hosting a small book club on Thursdays. Within six months, the café had a new kind of customer: people who came for the community, not only for the coffee."],
+ {chain:"سلسلة محلات",customers:"زباين",complained:"اشتكى",offer:"يقدّم",homemade:"عمل بيتي",hosting:"بيستضيف",community:"مجتمع / ناس مترابطين"},
+ [["What caused Hassan's problem?",["A big coffee chain opened nearby","His coffee became expensive","He moved to a new street"],0],["What did Hassan do first?",["He complained and hoped for the best","He closed the café","He lowered the prices"],0],["What changed after six months?",["He found customers who valued the community","He sold the café","He opened a chain"],0]]),
+RS("r7",4,"The Map Without Roads",["Layla had always dreamed of travelling alone, but every time she planned a trip, a voice in her head listed the reasons to stay: it was expensive, it was risky, it was never the right moment.","At twenty-eight she realised that the right moment would never arrive on its own. She booked a two-week journey through northern Morocco with no fixed schedule.","The first days were uncomfortable; she got lost twice and missed a bus. Yet each small mistake taught her something she could not have learned from a guidebook. By the end, she understood that she had not been afraid of the journey itself, but of the person she might become if she took it."],
+ {risky:"فيها مخاطرة",realised:"أدركت",schedule:"جدول",journey:"رحلة",uncomfortable:"مش مريحة",guidebook:"كتاب إرشادي",afraid:"خايفة"},
+ [["Why did Layla keep postponing her trip?",["She always found reasons to stay","She had no passport","She disliked Morocco"],0],["What did she realise at twenty-eight?",["The perfect moment would not come by itself","Travelling is too expensive","She should follow a guidebook"],0],["What was she really afraid of, by the end?",["Getting lost","The person she might become","Missing buses"],1]])
+];
+function pickStory(p){
+  const c=lvlNum(p),seen=p.readSeen||[],cap=Math.min(4,c);
+  const un=READ.filter(s=>!seen.includes(s.id));
+  let pool=un.filter(s=>s.lvl===cap||s.lvl===cap-1).sort((a,b)=>b.lvl-a.lvl);
+  if(!pool.length)pool=un.filter(s=>s.lvl<=cap).sort((a,b)=>b.lvl-a.lvl);
+  if(!pool.length)pool=READ.filter(s=>s.lvl===cap||s.lvl===cap-1);
+  return pool[0]||READ[0];
+}
+const RLV=["","A1","A2","B1","B2"];
+function glossify(par,gl){
+  const keys=Object.keys(gl).sort((a,b)=>b.length-a.length);
+  const re=new RegExp("\\b("+keys.join("|")+")\\b","gi");
+  return esc(par).replace(re,m=>`<button type="button" class="gw" data-action="gloss" data-w="${m.toLowerCase()}">${m}</button>`);
+}
+function vRead(){
+  const r=S.rd,s=r.story;
+  if(r.i<0){
+    const g=r.gl?`<div class="glbox" id="glbox"><b dir="ltr">${esc(r.gl)}</b> = ${esc(s.gl[r.gl]||"")}</div>`:`<div class="glbox" id="glbox"><small>اضغطي على أي كلمة مميزة لتشوفي معناها.</small></div>`;
+    return `${head()}<div class="card"><span class="chip" dir="ltr">Read · ${RLV[s.lvl]}</span><h2 dir="ltr" style="text-align:left">${esc(s.t)}</h2>
+    <div class="story" dir="ltr">${s.text.map(t=>`<p>${glossify(t,s.gl)}</p>`).join("")}</div>${g}
+    <button class="alt" data-action="rspeak">${icon("volume")}اسمعي القصة</button><button data-action="rstart">جاهزة للأسئلة</button><button class="ghost" style="width:100%" data-action="home">رجوع</button></div>`;
+  }
+  if(r.i>=s.qs.length)return `${head()}<div class="card"><h2>خلّصتي القصة</h2><p>نتيجتك: ${r.score} من ${s.qs.length}</p><button data-action="rfinish">تمام</button></div>`;
+  const q=s.qs[r.i];
+  const fb=r.picked===null?"":`<div class="banner">${r.picked===q[2]?"صح!":"مش دقيقة، الصح: <span dir=\"ltr\">"+esc(q[1][q[2]])+"</span>"}</div>`;
+  return `${head()}<div class="card"><span class="chip" dir="ltr">${r.i+1} / ${s.qs.length}</span><h3 dir="ltr" style="text-align:left">${esc(q[0])}</h3>
+    <div class="opts">${r.order.map(k=>`<button class="opt ${r.picked===null?"":(k===q[2]?"right":(r.picked===k?"wrong":""))}" dir="ltr" data-action="rpick" data-val="${k}" ${r.picked!==null?"disabled":""}>${esc(q[1][k])}</button>`).join("")}</div>
+    ${fb}${r.picked!==null?`<button data-action="rnext">${r.i+1>=s.qs.length?"النتيجة":"التالي"}</button>`:""}</div>`;
+}
+
+/* ---------- views: grammar ---------- */
+function vGram(){
+  const g=S.gram,l=g.lesson;
+  if(g.i<0)return `${head()}<div class="card"><span class="chip">Grammar · ${LV[l.lvl]}</span><h2 dir="ltr" style="text-align:left">${esc(l.t)}</h2><p>${esc(l.exp)}</p>
+    ${l.ex.map(x=>`<div class="banner" dir="ltr">${esc(x)}</div>`).join("")}
+    <button data-action="gstart">ابدئي التمرين</button><button class="alt" data-action="home">رجوع</button></div>`;
+  if(g.i>=l.qs.length)return `${head()}<div class="card"><h2>خلّصتي الدرس 🎉</h2><p>نتيجتك: ${g.score} من ${l.qs.length}</p><button data-action="gfinish">تمام</button></div>`;
+  const q=l.qs[g.i];
+  const fb=g.picked===null?"":`<div class="banner">${g.picked===q.a?"✅ صح!":"❌ مش دقيقة، الصح: "+esc(q.o[q.a])}</div>`;
+  return `${head()}<div class="card"><small dir="ltr">${g.i+1} / ${l.qs.length}</small><h3 dir="ltr" style="text-align:left">${esc(q.q)}</h3>
+    <div class="opts">${g.order.map(k=>`<button class="opt ${g.picked===null?"":(k===q.a?"right":(g.picked===k?"wrong":""))}" data-action="gpick" data-val="${k}" ${g.picked!==null?"disabled":""}>${esc(q.o[k])}</button>`).join("")}</div>
+    ${fb}${g.picked!==null?`<button data-action="gnext">${g.i+1>=l.qs.length?"النتيجة":"التالي"}</button>`:""}</div>`;
+}
+
+/* ---------- views: placement ---------- */
+function vPtIntro(){
+  const P=S.pt,s=P.soundOk,n=P.items.length;
+  return `${head()}<div class="card"><h2>🎯 اختبار تحديد المستوى</h2>
+  <p>بيقيس 5 مهارات على مستويات CEFR من A1 لـ C1.</p>
+  <ul><li>${n} سؤال + مهمتين كتابة، حوالي 35–40 دقيقة في <b>جلسة واحدة</b>. لو قفلتي الصفحة هتبدأي من الأول.</li>
+  <li>الأسئلة بتبدأ سهلة وبتصعب. الإجابات الصح مابتظهرش قبل النهاية.</li>
+  <li>الاستماع: الصوت من تليفونك، وتسمعي كل مقطع <b>مرتين بس</b> والنص مخفي.</li></ul>
+  <div class="banner">النتيجة <b>تقديرية</b>. الأسئلة مكتوبة جوه المنصة ومش معايَرة إحصائيًا، فممكن تفرق بمستوى واحد. مش شهادة رسمية ومش بديل عن اختبار CEFR معتمد.</div>
+  <h3>جرّبي الصوت الأول</h3>
+  <button class="alt" data-action="ptSound">🔊 شغّلي جملة تجريبية</button>
+  <div class="row"><button class="opt ${s===true?"on":""}" data-action="ptSoundOk" data-val="1">سمعت ✅</button><button class="opt ${s===false?"on":""}" data-action="ptSoundOk" data-val="0">ماسمعتش ❌</button></div>
+  ${s===false?`<p class="err">هنكمّل من غير الاستماع والنتيجة هتبقى أقل دقة. أعيدي الاختبار بعدين لما الصوت يشتغل (اتأكدي من صوت الوسائط، ومن تثبيت صوت إنجليزي في إعدادات تحويل النص لكلام).</p>`:""}
+  ${toast()}<button data-action="ptBegin">ابدئي الاختبار</button><button class="alt" data-action="home">رجوع</button></div>`;
+}
+function vPtQ(){
+  const P=S.pt,st=P.steps[P.i],total=P.steps.length;
+  let body="";
+  if(st.t==="q"){
+    const it=P.items[st.i];let ctx="";
+    if(it.ctx&&it.ctx.type==="text")ctx=`<div class="banner" dir="ltr" style="text-align:left">${esc(it.ctx.text)}</div>`;
+    if(it.ctx&&it.ctx.type==="clip"){const left=Math.max(0,2-(P.plays[it.ctx.clip]||0));
+      ctx=`<div class="banner"><button class="alt" data-action="ptPlay" data-clip="${it.ctx.clip}" ${left<=0?"disabled":""}>🔊 استمعي (متبقي ${left})</button><small>النص مخفي. اسمعي وجاوبي.</small></div>`;}
+    body=`<span class="chip">${SK_NAMES[it.skill]}</span>${ctx}<h3 dir="ltr" style="text-align:left">${esc(it.q)}</h3>
+      ${opts("pt","ans",it.opts.map((o,k)=>[String(k),o]),P.ans[it.id]===undefined?"":String(P.ans[it.id]))}`;
+  }else{
+    const t=PT.writing[st.k];
+    body=`<span class="chip">Writing ${st.k+1} / 2</span><p dir="ltr" style="text-align:left"><b>${esc(t.en)}</b></p><p><small>${esc(t.ar)}</small></p>
+      <textarea rows="9" dir="ltr" data-bind="pt.${st.k}" placeholder="Write here...">${esc(P.w[st.k])}</textarea>
+      <small id="wc">${wcount(P.w[st.k])} كلمة (المطلوب ${t.target}+)</small>`;
+  }
+  const last=P.i===total-1;
+  return `${head()}<div class="card"><div class="bar"><i style="width:${Math.round((P.i+1)/total*100)}%"></i></div>
+  <p>${P.i+1} / ${total} · باقي ${total-P.i-1}</p>${toast()}${body}
+  <div class="row">${P.i>0?`<button class="alt" data-action="ptPrev">السابق</button>`:""}
+  ${last?`<button data-action="ptFinish">إنهاء وعرض النتيجة</button>`:`<button data-action="ptNext">التالي</button>`}</div></div>`;
+}
+function vPtResult(R){
+  const L=LV[R.overall];
+  const rows=Object.keys(SK_NAMES).map(k=>{
+    const v=R.skills[k];
+    const cnt=R.counts&&R.counts[k]?Object.keys(R.counts[k]).map(l=>"A1 A2 B1 B2 C1".split(" ")[l-1]+": "+R.counts[k][l]).join(" · "):"";
+    return `<div class="skrow"><b>${SK_NAMES[k]}</b> — ${v<0?"غير مُقيَّم":LV[v]}<div class="bar"><i style="width:${v<0?0:Math.round(v/5*100)}%"></i></div>${cnt?`<small dir="ltr">${cnt}</small>`:""}</div>`;
+  }).join("");
+  const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join("");
+  return `${head()}<div class="card"><div class="lvl">Your English Level: ${L}</div><h3 style="text-align:center">${esc(LVN[L])}</h3><p>${esc(LVD[R.overall])}</p></div>
+  <div class="card"><h3>نتيجة كل مهارة</h3>${rows}</div>
+  <div class="card"><h3>نقاط القوة</h3><ul>${R.strengths.length?li(R.strengths.map(k=>SK_NAMES[k])):"<li>لسه بدري نحدد.</li>"}</ul>
+  <h3>محتاجة تحسين</h3><ul>${li(R.improve.map(k=>SK_NAMES[k]))}</ul><h3>توصيات</h3><ul>${li(R.recs)}</ul></div>
+  <div class="card"><h3>إزاي اتحسب المستوى؟</h3><ul>${li(R.reasons)}</ul>${R.wnotes&&R.wnotes.length?`<h3>ملاحظات الكتابة (تقدير آلي)</h3><ul>${li(R.wnotes)}</ul>`:""}
+  ${R.skippedListening?`<p class="err">الاستماع مااتقاسش، فالدقة أقل. أعيدي الاختبار لما الصوت يشتغل.</p>`:""}
+  <div class="banner"><b>حدود الدقة:</b> النتيجة تقديرية وممكن تفرق بمستوى واحد. الأسئلة مكتوبة داخل المنصة ومش معايَرة إحصائيًا، وتقييم الكتابة آلي تقريبي ومايفهمش المعنى. مش شهادة CEFR رسمية ومش بديل عن اختبار معتمد.</div></div>
+  <button data-action="home">ابدئي خطتك الشخصية</button>`;
+}
+
+/* ---------- actions: grammar + placement ---------- */
+async function finishTask(id,extra){
+  const p=S.profile,t=today();
+  const td=p.today&&p.today.date===t?p.today:{date:t,done:[],counted:false};
+  if(!td.done.includes(id))td.done.push(id);
+  let steps=p.stepsDone;
+  if(!td.counted){td.counted=true;steps++;}
+  const days=(p.activeDays||[]).slice();if(!days.includes(t))days.push(t);
+  try{await save(Object.assign({today:td,stepsDone:steps,activeDays:days},extra||{}));}catch(e){S.toast="تعذّر الحفظ.";}
+  S.view="home";render();
+}
+const _pick=A.pick;
+A.ptNav=function(){return S.profile&&S.profile.placement?A.ptShow():A.ptStart();};
+A.about=function(){S.view="about";window.scrollTo(0,0);render();};
+A.aboutBack=function(){S.view=(S.user&&S.profile)?"home":"auth";window.scrollTo(0,0);render();};
+Object.assign(A,{
+  pick(d){
+    if(d.scope==="pt"){const it=S.pt.items[S.pt.steps[S.pt.i].i];S.pt.ans[it.id]=+d.val;S.toast="";return render();}
+    return _pick(d);
+  },
+  startGrammar(){
+    const l=pickLesson(S.profile);
+    S.gram={lesson:l,i:-1,score:0,picked:null,order:[]};S.view="gram";render();
+  },
+  gstart(){S.gram.i=0;S.gram.picked=null;S.gram.order=shuffle(S.gram.lesson.qs[0].o.map((_,i)=>i));render();},
+  gpick(d){const g=S.gram,q=g.lesson.qs[g.i];g.picked=+d.val;if(g.picked===q.a)g.score++;g.correctPos=g.order.indexOf(q.a);render();},
+  gnext(){const g=S.gram;g.i++;g.picked=null;if(g.i<g.lesson.qs.length)g.order=shuffle(g.lesson.qs[g.i].o.map((_,i)=>i));render();},
+  async gfinish(){const p=S.profile,seen=(p.grammarSeen||[]).slice();if(!seen.includes(S.gram.lesson.id))seen.push(S.gram.lesson.id);await finishTask("grammar",{grammarSeen:seen});},
+  ptStart(){S.pt={items:buildItems(),soundOk:null,steps:[],i:0,ans:{},plays:{},w:["",""],confirm:false};S.toast="";S.view="ptintro";render();},
+  ptSound(){if(!speakEn("Hello, this is a sound test."))say("الصوت مش متاح في المتصفح ده.");},
+  ptSoundOk(d){S.pt.soundOk=d.val==="1";S.toast="";render();},
+  ptBegin(){
+    const P=S.pt;
+    if(P.soundOk===null)return say("جرّبي الصوت الأول واختاري سمعتي ولا لأ.");
+    P.items=P.items.filter(i=>P.soundOk||i.skill!=="listening");
+    P.steps=P.items.map((_,i)=>({t:"q",i})).concat([{t:"w",k:0},{t:"w",k:1}]);
+    P.i=0;P.confirm=false;S.toast="";S.view="ptq";render();
+  },
+  ptPlay(d){const P=S.pt,c=+d.clip;if((P.plays[c]||0)>=2)return;if(speakEn(PT.listening[c].text)){P.plays[c]=(P.plays[c]||0)+1;render();}else say("الصوت مش متاح.");},
+  ptNext(){const P=S.pt;if(P.i<P.steps.length-1){P.i++;P.confirm=false;S.toast="";window.scrollTo(0,0);render();}},
+  ptPrev(){const P=S.pt;if(P.i>0){P.i--;P.confirm=false;S.toast="";window.scrollTo(0,0);render();}},
+  async ptFinish(){
+    const P=S.pt,un=P.items.filter(i=>P.ans[i.id]===undefined).length;
+    if(un>0&&!P.confirm){P.confirm=true;return say("لسه فيه "+un+" سؤال من غير إجابة. اضغطي تاني لو عايزة تنهي، أو ارجعي بـ السابق.");}
+    const R=buildResult(P.items,P.ans,P.w,P.soundOk===false);R.date=today();
+    P.result=R;S.view="ptresult";S.toast="";window.scrollTo(0,0);render();
+    try{await save({placement:R,cefrNum:Math.max(1,R.overall),level:LEVEL_MAP[R.overall]});}
+    catch(e){S.toast="النتيجة ظهرت، بس تعذّر حفظها.";render();}
+  },
+  startRead(){const st=pickStory(S.profile);S.rd={story:st,i:-1,score:0,picked:null,order:[],gl:null};S.view="read";window.scrollTo&&window.scrollTo(0,0);render();},
+  gloss(d){const r=S.rd;r.gl=d.w;try{const b=document.getElementById("glbox");if(b&&b.nodeType===1&&"innerHTML" in b&&b.classList){b.innerHTML=`<b dir="ltr">${esc(d.w)}</b> = ${esc(r.story.gl[d.w]||"")}`;return;}}catch(e){}render();},
+  rspeak(){if(!speakEn(S.rd.story.text.join(" ")))say("الصوت مش متاح في المتصفح ده.");},
+  rstart(){const r=S.rd;r.i=0;r.picked=null;r.order=shuffle(r.story.qs[0][1].map((_,i)=>i));window.scrollTo&&window.scrollTo(0,0);render();},
+  rpick(d){const r=S.rd,q=r.story.qs[r.i];r.picked=+d.val;if(r.picked===q[2])r.score++;render();},
+  rnext(){const r=S.rd;r.i++;r.picked=null;if(r.i<r.story.qs.length)r.order=shuffle(r.story.qs[r.i][1].map((_,i)=>i));render();},
+  async rfinish(){const p=S.profile,seen=(p.readSeen||[]).slice();if(!seen.includes(S.rd.story.id))seen.push(S.rd.story.id);await finishTask("read",{readSeen:seen});},
+  ptShow(){S.pt={result:S.profile.placement};S.view="ptresult";render();}
+});
+
+document.addEventListener("click", async e=>{
+  const el = e.target.closest && e.target.closest("[data-action]");
+  if(!el) return;
+  const f=A[el.dataset.action]; if(f) await f(el.dataset);
+});
+document.addEventListener("input", e=>{
+  const cb=e.target.dataset&&e.target.dataset.colorbind;
+  if(cb){const t=cb==="wiz"?S.wiz:S.set;if(t){t.color=e.target.value;applyTheme(t.color,t.dark);}return;}
+  const b=e.target.dataset && e.target.dataset.bind;
+  if(b&&b.startsWith("pt.")&&S.pt){const k=+b.slice(3);S.pt.w[k]=e.target.value;const el=document.getElementById("wc");if(el)el.textContent=wcount(e.target.value)+" كلمة (المطلوب "+PT.writing[k].target+"+)";return;}
+  if(!b||!S.wiz) return;
+  S.wiz[b] = e.target.type==="checkbox" ? e.target.checked : e.target.value;
+});
+document.addEventListener("change", e=>{
+  const cb=e.target.dataset&&e.target.dataset.colorbind;
+  if(cb){const t=cb==="wiz"?S.wiz:S.set;if(t){t.color=e.target.value;render();}return;}
+  const b=e.target.dataset && e.target.dataset.bind; if(!b||!S.wiz) return;
+  S.wiz[b] = e.target.type==="checkbox" ? e.target.checked : e.target.value;
+});
+document.addEventListener("submit", async e=>{
+  e.preventDefault();
+  const em=document.getElementById("email").value.trim(), pw=document.getElementById("password").value;
+  try{
+    if(S.mode==="signup") await createUserWithEmailAndPassword(auth,em,pw);
+    else await signInWithEmailAndPassword(auth,em,pw);
+    S.authErr="";
+  }catch(err){ S.authErr=authError(err&&err.code); render(); }
+});
+onAuthStateChanged(auth, user=>{
+  if(!user){ S.user=null; S.profile=null; S.view="auth"; render(); return; }
+  return load(user);
+});
+render();
+</script>
+</body>
+</html>
